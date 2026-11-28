@@ -2320,7 +2320,7 @@ function openChest(btn){
 }
 
 /* ================= 진화의 돌 · 전리품 이름/그림 ================= */
-const EXTRA={cpack:{e:'🃏',n:'포켓몬 카드 팩',d:'카드 3장! 같은 포켓몬도 카드마다 그림과 힘이 달라요'},evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'},dcandy:{e:'🍬',n:'다이맥스 사탕',d:'3개로 포켓몬 하나가 다이맥스를 배워요'}};
+const EXTRA={cpack:{e:'🃏',n:'포켓몬 카드 팩',d:'카드 3장! 같은 포켓몬도 카드마다 그림과 힘이 달라요'},evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'},dcandy:{e:'🍬',n:'다이맥스 사탕',d:'3개로 포켓몬 하나가 다이맥스 진화를 해요'}};
 const lootIcon=x=>ITEMS[x]?ITEMS[x].e:BALLS[x]?ballIcon(x):(EXTRA[x]||{}).e||'';
 const lootName=x=>(ITEMS[x]||BALLS[x]||EXTRA[x]||{n:x}).n;
 
@@ -2376,7 +2376,7 @@ function renderShop(){
   $('#shopBody').innerHTML=`<div class="panel"><div class="dexhead"><div><b>🏪 한자 상점</b><span class="small">모은 별로 사요 · 지갑 ⭐ ${S.stars}</span></div><div class="small">별은 카드·퀴즈·따라 쓰기·모험·사냥에서 모아요<br>장비창에서 안 쓰는 장비를 팔아도 별을 받아요</div></div>
     <div class="sechead">🔵 한자볼</div><div class="shopgrid">${Object.entries(BALLS).map(([k,b])=>shopCard(k,ballIcon(k),b.n,`${b.d} · ${Math.round(b.rate*100)}%`,A.items[k]||0)).join('')}</div>
     <div class="sechead">🎒 싸움 도구</div><div class="shopgrid">${Object.entries(ITEMS).map(([k,it])=>shopCard(k,it.e,it.n,it.d,A.items[k]||0)).join('')}</div>
-    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}${pkOn()?shopCard('dcandy','🍬','다이맥스 사탕','3개로 포켓몬 하나가 다이맥스를 배워요',A.items.dcandy||0)+shopCard('cpack','🃏','포켓몬 카드 팩','카드 3장! 카드마다 그림과 힘이 달라요',A.items.cpack||0):''}</div>${pkOn()?'<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn sun dexbtn" data-album="1">🃏 카드 앨범 · 팩 뜯기</button></div>':''}${shopGearHtml()}</div>`;
+    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}${pkOn()?shopCard('dcandy','🍬','다이맥스 사탕','3개로 포켓몬 하나가 다이맥스 진화를 해요',A.items.dcandy||0)+shopCard('cpack','🃏','포켓몬 카드 팩','카드 3장! 카드마다 그림과 힘이 달라요',A.items.cpack||0):''}</div>${pkOn()?'<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn sun dexbtn" data-album="1">🃏 카드 앨범 · 팩 뜯기</button></div>':''}${shopGearHtml()}</div>`;
 }
 const ILVL={'8':[1,2,2,3],'7-2':[3,3,4,4,5],'7':[5,5,6,6,7,7]};
 function buy(k){
@@ -2905,7 +2905,7 @@ function pkPanel(){
 }
 
 /* ================= 다이맥스 · 거다이맥스 · 맥스 레이드 (포켓몬 모드) =================
-   마지막 단계까지 진화한 포켓몬은 다이맥스 사탕 3개로 다이맥스를 배워요. 전투마다 한 번, 거대해져서 3번 동안 2배 공격!
+   마지막 단계까지 진화한 포켓몬은 다이맥스 사탕 3개로 다이맥스 진화를 해요. 전투마다 한 번, 거대해져서 3번 동안 2배 공격!
    거다이맥스 모습이 있는 포켓몬(리자몽·피카츄·잠만보…)은 전용 그림이 나와요. 사탕은 오늘의 공부·맥스 레이드·보스에서 얻어요 */
 const GMAX={3:10195,6:10196,9:10197,12:10198,25:10199,52:10200,68:10201,94:10202,99:10203,131:10204,133:10205,143:10206,569:10207,809:10208,812:10209,815:10210,818:10211,823:10212,826:10213,834:10214,839:10215,841:10216,842:10217,844:10218,849:10219,851:10220,858:10221,861:10222,869:10223,879:10224,884:10225,892:10226,890:10190};
 const DCANDY_NEED=3;
@@ -2917,9 +2917,9 @@ function dmaxSVG(id,sil){ const pid=gmaxPid(id)||pkId(id,maxStage(id));
   return `<svg class="mon-svg pk dmaxsvg ${sil?'pksil':''}" viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="40" ry="6" fill="rgba(160,20,60,.35)"/><image href="${pkImg(pid)}" x="2" y="0" width="116" height="116" preserveAspectRatio="xMidYMid meet"/></svg>`; }
 function dmaxPanel(id){
   if(!pkOn()||!PK[id]||!caught(id))return ''; const n=adv().items.dcandy||0, w=dmaxWord(id);
-  if(hasDmax(id))return `<div class="dmaxbox on"><div class="dm-art">${dmaxSVG(id)}</div><div><b>🌀 ${w} 가능!</b><span class="small">함께 싸울 때 전투 화면의 「🌀 다이맥스!」 버튼을 누르면 거대해져서 3번 동안 2배 공격해요 (전투마다 한 번)</span></div></div>`;
-  if(!canDmax(id))return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w}</b><span class="small">마지막 단계까지 진화하면 다이맥스 사탕 ${DCANDY_NEED}개로 배울 수 있어요</span></div></div>`;
-  return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w}를 배울 수 있어요!</b><span class="small">🍬 다이맥스 사탕 ${n} / ${DCANDY_NEED} · 사탕은 오늘의 공부·맥스 레이드·보스·상점에서</span>
+  if(hasDmax(id))return `<div class="dmaxbox on"><div class="dm-art">${dmaxSVG(id)}</div><div><b>🌀 ${w} 진화 완료!</b><span class="small">함께 싸울 때 전투 화면의 「🌀 다이맥스!」 버튼을 누르면 거대해져서 3번 동안 2배 공격해요 (전투마다 한 번)</span></div></div>`;
+  if(!canDmax(id))return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w}</b><span class="small">마지막 단계까지 진화하면 다이맥스 사탕 ${DCANDY_NEED}개로 다이맥스 진화를 할 수 있어요</span></div></div>`;
+  return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w} 진화를 할 수 있어요!</b><span class="small">🍬 다이맥스 사탕 ${n} / ${DCANDY_NEED} · 사탕은 오늘의 공부·맥스 레이드·보스·상점에서</span>
     <button class="btn seal dexbtn" data-dmax="${id}">${n>=DCANDY_NEED?`🍬 사탕 ${DCANDY_NEED}개 주기`:`🍬 사탕이 ${DCANDY_NEED-n}개 더 필요해요`}</button></div></div>`;
 }
 function unlockDmax(id){
@@ -2928,7 +2928,7 @@ function unlockDmax(id){
   A.items.dcandy-=DCANDY_NEED; dex()[id].dmax=true; addHeroXp(20); save();
   const nm=monName(id), w=dmaxWord(id);
   openModal(`<div class="result-title">${esc(nm)}의 몸이 커진다…!</div><div class="evo dmevo"><div class="evo-a">${monArt(id)}</div><div class="evo-b">${dmaxSVG(id)}</div><div class="eq-burst evo-burst"></div></div>
-    <div class="eq-name evo-name">🌀 ${w}를 배웠어요!</div><p class="small">전투에서 함께 싸울 때 「🌀 다이맥스!」 버튼을 눌러 보세요</p><div class="row"><button class="btn seal" data-close="1">최고야!</button></div>`);
+    <div class="eq-name evo-name">🌀 ${w} 진화 성공!</div><p class="small">전투에서 함께 싸울 때 「🌀 다이맥스!」 버튼을 눌러 보세요</p><div class="row"><button class="btn seal" data-close="1">최고야!</button></div>`);
   sfx('shing',{vol:.8}); growl(1.2,.4); setTimeout(()=>{ boom(.8,80,.9); sWin(); confetti(); say(w+'!'); },2300);
 }
 /* 전투 중 다이맥스: 전투마다 한 번, 파트너가 3번 공격하는 동안 */
