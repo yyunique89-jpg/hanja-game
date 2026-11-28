@@ -480,6 +480,20 @@ em.up,.sl em.up{color:#22A065;font-style:normal}.sl em.dn{color:#E8453C}
 .pkd-info .pkd-type{background:#1D2A48;color:#fff;border-color:#1D2A48}
 .pkd-text{font-size:18px;line-height:1.65;margin:8px 0;color:#2A2A35;word-break:keep-all}
 .pkd-han{font-size:15px;color:#B3261E;margin-top:6px}
+.dmaxbtn{border:0;border-radius:22px;padding:14px 20px;min-height:68px;font-family:var(--f-display);font-size:24px;background:linear-gradient(135deg,#C2185B,#FF5A8A);color:#fff;box-shadow:0 6px 0 #7E0F3A;animation:glow .8s infinite alternate}
+.partner.dmaxed{transform-origin:50% 100%;animation:none;transform:scale(2.6) translateY(-4%);transition:transform .8s cubic-bezier(.2,1.4,.4,1);z-index:3;filter:drop-shadow(0 0 14px #FF2E6E) drop-shadow(0 0 30px rgba(255,46,110,.7))}
+@keyframes dmaxgrow{0%{transform:scale(1)}40%{transform:scale(1.3);filter:brightness(3)}100%{transform:scale(2.6) translateY(-4%)}}
+.emon.raid{font-size:clamp(170px,30vw,230px)!important;top:30px!important;filter:drop-shadow(0 0 16px #FF2E6E) drop-shadow(0 0 34px rgba(255,46,110,.6))}
+.emon.raid .e svg{width:1.15em;height:1.15em;display:block}
+.dmaxbox{display:flex;gap:12px;align-items:center;text-align:left;background:linear-gradient(135deg,#FFE9F0,#FFF6F8);border:3px solid #F3A9C0;border-radius:18px;padding:10px 12px;margin:10px 0}
+.dmaxbox.on{border-color:#C2185B;box-shadow:0 0 14px rgba(194,24,91,.35)}
+.dmaxbox b{display:block;font-family:var(--f-display);font-weight:400;font-size:20px;color:#A01048}
+.dmaxbox .small{display:block;margin:2px 0 6px}
+.dm-art{width:96px;flex:none}.dm-art svg{width:100%;height:auto;filter:drop-shadow(0 0 8px rgba(255,46,110,.7))}
+.dmchain svg{filter:drop-shadow(0 0 5px rgba(255,46,110,.8))}
+.dmevo .evo-b svg{filter:drop-shadow(0 0 16px #FF2E6E)}
+.raidden{background:radial-gradient(ellipse at 50% 100%,#FF5A8A 0,#7E0F3A 45%,#2A0A1C 100%);border-radius:20px;padding:8px;margin:8px 0}
+.rd-art{width:190px;margin:0 auto;animation:hop 1.6s ease-in-out infinite}.rd-art svg{width:100%;height:auto}
 /* 한자 모험: 전투 */
 .field{position:relative;border-radius:30px;min-height:300px;background:linear-gradient(180deg,var(--w1),var(--w2));overflow:hidden;box-shadow:0 6px 0 rgba(29,42,72,.18)}
 .field.shake{animation:shake .4s}
@@ -751,6 +765,7 @@ em.up,.sl em.up{color:#22A065;font-style:normal}.sl em.dn{color:#E8453C}
       <div class="panel mission"><h2>오늘의 미션</h2><div class="mlist" id="mlist"></div></div>
       <div class="modes">
         <button class="mode big" data-go="adv"><span class="ic">⚔️</span><span class="tx"><span class="nm">한자 모험</span><span class="ds">몬스터를 물리치고 한자 마왕을 무찔러라!</span><span class="ds" id="advProg"></span></span></button>
+        <button class="mode" data-raid="1" id="raidTile" style="--c:#C2185B" hidden><span class="ic">🌀</span><span class="nm">맥스 레이드</span><span class="ds" id="raidProg">거대 포켓몬과 대결</span></button>
         <button class="mode" data-go="dex" style="--c:#E8453C"><span class="ic">🎴</span><span class="nm">한자몬 도감</span><span class="ds" id="dexProg">잡아서 모아요</span></button>
         <button class="mode" data-go="world" style="--c:#2F8A3E"><span class="ic">🗺️</span><span class="nm">탐험 지도</span><span class="ds" id="huntProg">걸어 다니며 한자몬 만나기</span></button>
         <button class="mode" data-go="shop" style="--c:#E3A400"><span class="ic">🏪</span><span class="nm">상점</span><span class="ds">모은 별로 사기</span></button>
@@ -820,7 +835,7 @@ em.up,.sl em.up{color:#22A065;font-style:normal}.sl em.dn{color:#E8453C}
       </div>
       <div class="prompt bprompt" id="bPrompt"></div>
       <div class="opts" id="bOpts"></div>
-      <div class="bbar"><div class="items" id="bItems"></div><button class="catchbtn" id="bCatch" hidden>🔵 잡기</button><button class="special" id="bSpecial" hidden>💥 필살기!</button></div>
+      <div class="bbar"><div class="items" id="bItems"></div><button class="catchbtn" id="bCatch" hidden>🔵 잡기</button><button class="dmaxbtn" id="bDmax" hidden>🌀 다이맥스!</button><button class="special" id="bSpecial" hidden>💥 필살기!</button></div>
     </section>
 
     <section id="scr-inv" hidden><div id="invBody"></div></section>
@@ -1011,15 +1026,33 @@ const RAW = {
 便|편할|편|🛋️|편하게 고쳐요 ('변'으로도 읽어요)
 夏|여름|하|🏖️|덥고 뜨거운 여름
 花|꽃|화|🌼|풀(艹)이 변해(化) 핀 꽃
-休|쉴|휴|😴|사람(亻)이 나무(木) 아래서 쉬어요`
+休|쉴|휴|😴|사람(亻)이 나무(木) 아래서 쉬어요
+犬|개|견|🐶|큰 대(大) 옆에 점 하나, 사람 곁의 개
+己|몸|기|🧍|몸을 구부린 모양, 나 자신
+馬|말|마|🐴|갈기와 네 다리로 달리는 말
+石|돌|석|🪨|벼랑 아래 놓인 돌덩이
+羊|양|양|🐑|두 뿔이 달린 양
+魚|물고기|어|🐟|머리·몸통·꼬리가 있는 물고기
+玉|구슬|옥|🔮|임금님이 아끼는 구슬
+牛|소|우|🐮|뿔이 솟은 소의 머리
+耳|귀|이|👂|귓바퀴가 있는 귀 모양
+巾|수건|건|🧣|막대에 걸린 수건
+古|예|고|🏺|열 사람의 입으로 전해진 옛이야기
+今|이제|금|⏰|바로 지금
+末|끝|말|🔚|나무의 맨 끝
+本|근본|본|🌳|나무의 뿌리
+士|선비|사|🎓|하나를 들으면 열을 아는 선비
+央|가운데|앙|🎯|한가운데 선 사람
+位|자리|위|💺|사람이 서는 자리
+衣|옷|의|👕|옷깃이 있는 윗옷
+向|향할|향|➡️|창문이 향하는 쪽`
 };
 const LEVELS = [
   {id:'8',   name:'8급',  read:'팔급',  ready:true},
   {id:'7-2', name:'7급', read:'칠급', ready:true},
+  {id:'6',   name:'6급',  read:'육급',  ready:true},
+  {id:'5-2', name:'준5급', read:'준오급', ready:true},
   {id:'7',   name:'도전', read:'도전 한자', ready:true},
-  {id:'6-2', name:'6급Ⅱ', read:'육급 투', ready:false},
-  {id:'6',   name:'6급',  read:'육급',  ready:false},
-  {id:'5-2', name:'5급Ⅱ', read:'오급 투', ready:false},
   {id:'5',   name:'5급',  read:'오급',  ready:false},
 ];
 /* 한자어 | 읽기 (두음법칙 반영) */
@@ -1036,8 +1069,9 @@ const lvLine=L=>`${L.read} 공부를 시작해 볼까?`;
 const LV_INDEX = Object.fromEntries(LEVELS.map((L,i)=>[L.id,i]));
 /* 대한검정회(한자급수자격검정) 기준: 8급 30자, 7급 50자(8급 30 + 신출 20). 나머지는 '도전 한자'로 */
 const KJ8='九金南男女東六母木門父北四三西水十五月二人日一子弟七土八兄火', KJ7='江口內年大目白山上小手外右入足左中靑出下';
-const KJ_HUN={'女':'여자','母':'어머니','父':'아버지','兄':'맏','上':'위'};
-CH.forEach(o=>{ o.lv=KJ8.includes(o.c)?'8':KJ7.includes(o.c)?'7-2':'7'; if(KJ_HUN[o.c]){ o.hun=KJ_HUN[o.c]; o.he=o.hun+' '+o.eum; } });
+const KJ6='犬己林馬名百生石先姓心羊魚玉牛耳地川千天', KJ52='車巾古工今同力立末文方本夫不士夕世少食央王位衣字自正主寸向休';
+const KJ_HUN={'女':'여자','母':'어머니','父':'아버지','兄':'맏','上':'위','姓':'성씨','地':'땅','不':'아니','食':'먹을','世':'세상'};
+CH.forEach(o=>{ o.lv=KJ8.includes(o.c)?'8':KJ7.includes(o.c)?'7-2':KJ6.includes(o.c)?'6':KJ52.includes(o.c)?'5-2':'7'; if(KJ_HUN[o.c]){ o.hun=KJ_HUN[o.c]; o.he=o.hun+' '+o.eum; } });
 CH.sort((a,b)=>LV_INDEX[a.lv]-LV_INDEX[b.lv]);
 
 /* ================= 저장 ================= */
@@ -1155,7 +1189,7 @@ function voiceLines(){
   Object.values(BALLS).forEach(b=>{ out.core.add(`${b.n}, 가랏!`); out.core.add(b.n+'!'); });
   ['한자볼을 골라서 던져 보자!','볼이 없어! 상점에서 사 오자!','앗, 빠져나왔다!','앗, 도망갔다! 볼을 더 준비하자!'].forEach(t=>out.core.add(t));
   LEVELS.forEach(L=>out.core.add(`${L.read} 마스터! 정말 대단해!`));
-  ['파티에서 뺐어!','파티가 가득 찼어! 한 마리를 빼 줘','오늘의 공부를 먼저 끝내자!','장비가 약해! 장비창에서 더 좋은 걸 입자!','레벨 업!','두더지를 잡아라!','다 잡았어! 최고야!','잘했어!','빙고 게임 시작!','빙고!','빙고 세 줄! 최고야!','보물 상자를 눌러서 열어 봐!','진화의 돌!','앗, 한자몬이다!','승부다!','또 승부할까?','다시 승부할까?','반짝이는 한자몬이다!','피했다!','아이고!','으앙!','메롱!','누구와 함께 싸울까?','형님! 형님!','형님께 바치는 선물입니다요!','앗! 쫓아온다! 도망가!','휴, 따돌렸다!','기습 공격!','배지 네 개를 모아 오면 상대해 주마!','챔피언이 되었어!','다음 단계가 열렸어!','퀘스트 완료!','퀘스트를 받았어!','용사여, 우리 마을을 도와주겠나?','우리 마을에 부탁할 일이 있다네!','계곡에 일이 생겼어! 좀 도와줄래?',...TIERS.map(t=>`${t[2]} 트레이너가 되었어!`)].forEach(t=>out.core.add(t));
+  ['파티에서 뺐어!','파티가 가득 찼어! 한 마리를 빼 줘','오늘의 공부를 먼저 끝내자!','장비가 약해! 장비창에서 더 좋은 걸 입자!','레벨 업!','두더지를 잡아라!','다 잡았어! 최고야!','잘했어!','빙고 게임 시작!','빙고!','빙고 세 줄! 최고야!','보물 상자를 눌러서 열어 봐!','진화의 돌!','앗, 한자몬이다!','승부다!','또 승부할까?','다시 승부할까?','반짝이는 한자몬이다!','피했다!','아이고!','으앙!','메롱!','누구와 함께 싸울까?','형님! 형님!','형님께 바치는 선물입니다요!','앗! 쫓아온다! 도망가!','휴, 따돌렸다!','기습 공격!','배지 네 개를 모아 오면 상대해 주마!','챔피언이 되었어!','다음 단계가 열렸어!','퀘스트 완료!','퀘스트를 받았어!','다이맥스!','거다이맥스!','맥스 레이드 배틀이다!','다이맥스 사탕!','용사여, 우리 마을을 도와주겠나?','우리 마을에 부탁할 일이 있다네!','계곡에 일이 생겼어! 좀 도와줄래?',...TIERS.map(t=>`${t[2]} 트레이너가 되었어!`)].forEach(t=>out.core.add(t));
   Object.values(TRAINERS).forEach(T=>{ out.core.add(T.lines[0]); out.core.add(T.win); if(T.bn)out.core.add(`${T.bn} 획득!`); }); NPCS.filter(n=>n.type!=='trainer').forEach(n=>out.core.add(n.lines[0]));
   Object.values(GEAR).forEach(g=>out.core.add(`보스를 물리쳤다! ${g.n}${josa(g.n)} 얻었어!`));
   Object.values(ITEMS).forEach(it=>out.core.add(it.n+'!'));
@@ -1244,6 +1278,7 @@ function renderHome(){
   { const cs=HMON_ORDER.filter(caught); $('#dexProg').textContent=`${cs.length} / ${HMON_ORDER.length} 잡음`;
     $('#monrow').innerHTML=cs.length?cs.map(id=>`<span class="mini" data-go="dex">${monArt(id)}</span>`).join(''):'<span class="empty">한자 모험에서 몬스터를 이기면 한자볼로 잡을 수 있어요</span>'; }
   { const ms=masteryInfo(); $('#huntProg').textContent=`${S.hunts||0}번 사냥 · ${lvName()} 마스터 ${ms.n}/${ms.total}`; }
+  { const rt=$('#raidTile'); if(rt){ rt.hidden=!pkOn(); $('#raidProg').textContent=`오늘 ${RAID_MAX-raidDay().n}번 남음 · 🍬 사탕 ${adv().items.dcandy||0}개`; } }
   setTimeout(checkEvo,1200); setTimeout(checkMaster,1900);
   save();
 }
@@ -1510,7 +1545,7 @@ const KJW=[['父母','부모','아버지와 어머니','우리 父母님은 나�
   ['小人','소인','어린이','小人 표 두 장 주세요.'],['水門','수문','물을 막거나 흐르게 하는 문','비가 많이 와서 水門을 열었다.'],['六月','유월','여섯째 달','六月에는 비가 많이 온다.'],
   ['十月','시월','열째 달','十月에 소풍을 간다.'],['中兄','중형','둘째 형','우리 中兄은 야구를 참 잘한다.'],['女子','여자','여성','女子 친구와 함께 놀았다.'],['男子','남자','남성','男子 아이들이 축구를 한다.'],
   ['東門','동문','동쪽 문','東門으로 들어가면 시장이 나온다.'],['足下','족하','발 아래','足下를 조심해서 걸어요.'],['白土','백토','흰 흙','白土로 그릇을 빚었다.'],['九月','구월','아홉째 달','九月이 되니 바람이 시원하다.']];
-const kjLevel=()=>S.level==='8'||S.level==='7-2';
+const kjLevel=()=>['8','7-2','6','5-2'].includes(S.level);
 function kjExam(){
   const P=CH.filter(o=>poolSet().has(o.c)), cs=P.map(o=>o.c), ps=poolSet(), W=KJW.filter(x=>[...x[0]].every(c=>ps.has(c))), qs=[];
   const pc=pick(cs.filter(c=>BY[c].pic)), po=BY[pc];
@@ -1878,7 +1913,7 @@ function openMon(id,keepNav){
   const lv=monLv(id);
   openModal(`<div class="result-title">${monName(id)} ${lvTag(id)}</div>${elTag(id)}${rarTag(id)} <span class="dexhan"><span class="han" style="font-size:26px">${M.c}</span> ${o.he}</span><div style="margin:6px 0">${statLine(id)}</div>${chain}
     <div class="mastery" style="justify-content:center"><span class="small">Lv.${lv}</span><div class="meter sm" style="width:50%"><i style="width:${xpPct(id)}%"></i></div><span class="small">${lv>=20?'최고 레벨!':`Lv.${lv+1}까지 ${xpNext(lv)-monXp(id)}`}</span></div>
-    ${pkOn()&&PK[id]?pkDexHtml(id):`<div class="mstory"><b>📖 ${M.n} 이야기</b>${M.s||''}</div>`}
+    ${dmaxPanel(id)}${pkOn()&&PK[id]?pkDexHtml(id):`<div class="mstory"><b>📖 ${M.n} 이야기</b>${M.s||''}</div>`}
     ${evoInfoHtml(id)}
     <div class="row"><button class="btn ${pt?'leaf':'grape'}" data-partner="${id}">${pt?'✓ 파티 (빼기)':'🎒 파티에 넣기'}</button><button class="btn" data-nick="${id}">✏️ 별명</button><button class="btn sun" data-say2="${id}">🔊 듣기</button><button class="btn" data-close="1">닫기</button></div>`);
   if(!keepNav)say(pkOn()&&PK[id]?[monName(id),...pkSayText(id)]:[monName(id),o.he,M.s]);
@@ -1927,7 +1962,8 @@ async function partnerAttack(){
   const e=$('#bMon .e'); e.classList.add('flash'); setTimeout(()=>e.classList.remove('flash'),110);
   if(mult>1){ floatAt('속성 상성! 2배!','info big2','40%','18%'); say('속성 상성! 두 배 공격!'); }
   else if(mult<1)floatAt('효과가 조금 약해요','info','40%','18%');
-  applyDamage(Math.max(1,Math.round((heroStats().atk*.4+monStats(id).atk)*mult)),mult>1,false); addXp(id,2);
+  { const dm=B.dmaxTurns>0; if(dm){ floatAt('🌀 다이맥스 공격! 2배','info big2','34%','8%'); boom(.8,90,.5); shake(14,380); }
+    applyDamage(Math.max(1,Math.round((heroStats().atk*.4+monStats(id).atk)*mult*(dm?2:1))),mult>1||dm,false); if(dm){ B.dmaxTurns--; if(B.dmaxTurns<=0)setTimeout(dmaxEnd,500); } } addXp(id,2);
   await sleep(300);
 }
 
@@ -2250,7 +2286,7 @@ function openChest(btn){
 }
 
 /* ================= 진화의 돌 · 전리품 이름/그림 ================= */
-const EXTRA={evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'}};
+const EXTRA={evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'},dcandy:{e:'🍬',n:'다이맥스 사탕',d:'3개로 포켓몬 하나가 다이맥스를 배워요'}};
 const lootIcon=x=>ITEMS[x]?ITEMS[x].e:BALLS[x]?ballIcon(x):(EXTRA[x]||{}).e||'';
 const lootName=x=>(ITEMS[x]||BALLS[x]||EXTRA[x]||{n:x}).n;
 
@@ -2279,7 +2315,9 @@ function shopGearHtml(){ const st=shopStock(); return `<div class="sechead">🗡
 function evoChainHtml(id){
   const c=caught(id), s=monStage(id), mx=maxStage(id);
   const one=(k)=>`<div><div>${monSVG(id,{stage:k,sil:!c||s<k})}</div><div class="nm">${c&&s>=k?stageName(id,k):'???'}</div></div>`;
-  let h=`<div class="evochain">${one(1)}`; for(let k=2;k<=mx;k++)h+=`<span class="arr">➜</span>${one(k)}`; return h+'</div>';
+  let h=`<div class="evochain">${one(1)}`; for(let k=2;k<=mx;k++)h+=`<span class="arr">➜</span>${one(k)}`;
+  if(pkOn()&&PK[id])h+=`<span class="arr">➜</span><div><div class="dmchain">${dmaxSVG(id,!hasDmax(id))}</div><div class="nm">${hasDmax(id)?'🌀 '+dmaxWord(id):'🌀 ???'}</div></div>`;
+  return h+'</div>';
 }
 function evoInfoHtml(id){
   const M=HMON[id], s=monStage(id), mx=maxStage(id), o=BY[M.c], stones=adv().items.evostone||0, r=(S.stat[M.c]||{r:0}).r;
@@ -2296,7 +2334,7 @@ function evoInfoHtml(id){
 }
 function dexStageLine(id){ const M=HMON[id]; if(M.boss)return '<span class="small">전설 · 진화 없음</span>'; const s=monStage(id), mx=maxStage(id); if(s>=mx)return `<span class="small">🌟 ${s}단계 · 마지막 진화</span>`; const req=evoReq(s), need=Math.min(req,(S.stat[M.c]||{r:0}).r); return `<div class="meter sm"><i style="width:${need/req*100}%"></i></div><span class="small">${s}단계 · ${M.c} ${req-need}번 더 맞히면 ${s+1}단계${adv().items.evostone?' · 💎':''}</span>`; }
 /* ================= 상점: 모은 별로 사요 ================= */
-const PRICE={potion:8,shield:10,scroll:6,hour:12,ball:5,sball:14,mball:45,chest:25,evostone:30};
+const PRICE={potion:8,shield:10,scroll:6,hour:12,ball:5,sball:14,mball:45,chest:25,evostone:30,dcandy:40};
 function spendStars(n){ if(S.stars<n){ toast(`⭐ ${n-S.stars}개가 모자라요`); sBad(); return false; } S.stars-=n; const c=$('#starChip'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); save(); return true; }
 function shopCard(k,e,n,d,own){ const p=PRICE[k], no=S.stars<p; return `<button class="shopc ${no?'no':''}" data-buy="${k}"><span class="se">${e}</span><b>${n}</b><small>${d}</small><span class="pr">⭐ ${p}</span>${own!=null?`<span class="own">${own}개</span>`:''}</button>`; }
 function renderShop(){
@@ -2304,7 +2342,7 @@ function renderShop(){
   $('#shopBody').innerHTML=`<div class="panel"><div class="dexhead"><div><b>🏪 한자 상점</b><span class="small">모은 별로 사요 · 지갑 ⭐ ${S.stars}</span></div><div class="small">별은 카드·퀴즈·따라 쓰기·모험·사냥에서 모아요<br>장비창에서 안 쓰는 장비를 팔아도 별을 받아요</div></div>
     <div class="sechead">🔵 한자볼</div><div class="shopgrid">${Object.entries(BALLS).map(([k,b])=>shopCard(k,ballIcon(k),b.n,`${b.d} · ${Math.round(b.rate*100)}%`,A.items[k]||0)).join('')}</div>
     <div class="sechead">🎒 싸움 도구</div><div class="shopgrid">${Object.entries(ITEMS).map(([k,it])=>shopCard(k,it.e,it.n,it.d,A.items[k]||0)).join('')}</div>
-    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}</div>${shopGearHtml()}</div>`;
+    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}${pkOn()?shopCard('dcandy','🍬','다이맥스 사탕','3개로 포켓몬 하나가 다이맥스를 배워요',A.items.dcandy||0):''}</div>${shopGearHtml()}</div>`;
 }
 const ILVL={'8':[1,2,2,3],'7-2':[3,3,4,4,5],'7':[5,5,6,6,7,7]};
 function buy(k){
@@ -2561,12 +2599,12 @@ const NIGHT_TINT={night:'rgba(14,22,70,.42)',dusk:'rgba(255,120,40,.16)',dawn:'r
 let WO=null, wKeyDir=null;
 const WDIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function renderWorld(){
-  if(S.level!=='7-2'&&S.level!=='8'){ S.level='7-2'; save(); loadVoices(); toast('탐험 지도는 7급 50자 범위예요'); }
+  if(!['8','7-2','6','5-2'].includes(S.level)){ S.level='6'; save(); loadVoices(); toast('탐험 지도는 6급 범위예요'); }
   setAdv('8'); buildWorld();
   if(!S.world)S.world={x:WSTART.x,y:WSTART.y,dir:'down',picked:{day:today(),ids:[]},steps:0};
   if(!wWalkable(S.world.x,S.world.y)){ S.world.x=WSTART.x; S.world.y=WSTART.y; }
   const el=$('#worldBody');
-  el.innerHTML=`<div class="whud"><span class="pill" id="wZone"></span><span class="pill" id="wEnc">🏹 ${S.hunts||0}</span><button class="pill btnpill" id="wDiff">${diff().i} ${diff().n}</button><button class="pill btnpill" data-go="dex">🎒 ${partyList().length}/3</button><button class="pill btnpill" data-go="shop">🏪</button><button class="pill btnpill" id="wCard">🪪 Lv.${heroLv()}</button><button class="pill btnpill" id="wQuest">📜 ${Object.keys(questBook()).length}${Object.values(questBook()).some(qDone)?' ✅':''}</button><button class="pill btnpill" id="wRun">👟 걷기</button></div>
+  el.innerHTML=`<div class="whud"><span class="pill" id="wZone"></span><span class="pill" id="wEnc">🏹 ${S.hunts||0}</span><button class="pill btnpill" id="wDiff">${diff().i} ${diff().n}</button><button class="pill btnpill" data-go="dex">🎒 ${partyList().length}/3</button><button class="pill btnpill" data-go="shop">🏪</button><button class="pill btnpill" id="wCard">🪪 Lv.${heroLv()}</button>${pkOn()?`<button class="pill btnpill" id="wRaid">🌀 레이드 ${RAID_MAX-raidDay().n}</button>`:''}<button class="pill btnpill" id="wQuest">📜 ${Object.keys(questBook()).length}${Object.values(questBook()).some(qDone)?' ✅':''}</button><button class="pill btnpill" id="wRun">👟 걷기</button></div>
     <div class="wmap" id="wMap"><canvas id="wCv"></canvas><div class="whero" id="wHero">${heroSVG()}</div><div class="wnight" id="wNight"></div><div class="wflash" id="wFlash"></div><div class="wmsg" id="wMsg"></div>
       <div class="dpad"><button class="dp up" data-dir="up">▲</button><button class="dp left" data-dir="left">◀</button><button class="dp right" data-dir="right">▶</button><button class="dp down" data-dir="down">▼</button></div></div>
     <p class="small" style="margin-top:8px">풀숲 🌿 을 걸으면 한자몬이 나와요 · 돌아다니는 한자몬은 가까이 가면 쫓아와요(몰래 부딪히면 기습!) · 바위 문은 보스를 이기면 열려요 · 🎁는 하루에 한 번 · 화면을 끌거나 화살표로 걸어요</p>`;
@@ -2750,6 +2788,12 @@ const PK_EXTRA=[
   ['p426',[425,426],'上','dark',1,'w3'],['p197',[133,197],'西','dark',3,'w3'],['p887',[885,886,887],'出','dark',3,'w3'],['p448',[447,448],'右','metal',3,'w3'],
   ['p208',[95,208],'三','metal',2,'w3'],['p373',[371,372,373],'年','fire',3,'w3'],
   ['p149',[147,148,149],'一','water',3,'wild'],['p612',[610,611,612],'人','metal',3,'wild'],['p151',[151],'中','dark',4,'wild'],['p249',[249],'十','water',4,'wild'],['p384',[384],'父','wood',4,'wild'],
+  /* 6급 한자의 가라르 포켓몬 (거다이맥스 가능한 친구들) */
+  ['g836',[835,836],'犬','metal',1,'w0'],['g826',[824,825,826],'心','wood',1,'w0'],['g832',[831,832],'羊','earth',1,'w0'],['g841',[840,841],'林','wood',2,'w0'],['g842',[840,842],'地','wood',2,'w0'],
+  ['g849',[848,849],'名','metal',2,'w1'],['g847',[846,847],'魚','water',1,'w1'],['g834',[833,834],'川','water',2,'w1'],['g099',[98,99],'川','water',1,'w1'],
+  ['g750',[749,750],'馬','earth',1,'w2'],['g851',[850,851],'百','fire',2,'w2'],['g869',[868,869],'生','earth',2,'w2'],['g128',[128],'牛','earth',2,'w2'],['g879',[878,879],'耳','metal',2,'w2'],['g844',[843,844],'地','earth',2,'w2'],
+  ['g839',[837,838,839],'石','fire',2,'w3'],['g823',[821,822,823],'先','metal',2,'w3'],['g858',[856,857,858],'姓','dark',3,'w3'],['g884',[884],'玉','metal',3,'w3'],['g861',[859,860,861],'千','dark',3,'w3'],['g569',[568,569],'己','dark',1,'w3'],
+  ['g892',[891,892],'己','earth',4,'wild'],['g888',[888],'天','metal',4,'wild'],['g889',[889],'石','metal',4,'wild'],['g890',[890],'千','dark',4,'wild'],['g809',[808,809],'玉','metal',4,'wild'],
 ];
 const PK_TYPE={normal:'노말',fire:'불꽃',water:'물',grass:'풀',electric:'전기',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
 const pkAllIds=()=>[...new Set([...Object.values(PK).flat(),...PK_EXTRA.flatMap(x=>x[1])])];
@@ -2811,6 +2855,58 @@ function pkPanel(){
     <p class="small">이 기기에서만 켜져요. 켜면 한자몬 대신 속성이 같은 <b>포켓몬 100종</b>(이름·공식 그림·게임 도감 설명)이 나오고, 한자·속성·진화·능력치는 그대로예요.
     그림과 이름은 공개 포켓몬 데이터베이스(PokeAPI)에서 불러와서 인터넷이 필요해요. 포켓몬은 닌텐도·게임프리크의 캐릭터라 우리 집에서만 즐겨 주세요.</p>
     <div class="row" style="justify-content:flex-start">${pkOn()?'<button class="btn" id="pkOff">한자몬으로 돌아가기</button>':'<button class="btn grape" id="pkOn">포켓몬 모드 켜기</button>'}</div></div>`;
+}
+
+/* ================= 다이맥스 · 거다이맥스 · 맥스 레이드 (포켓몬 모드) =================
+   마지막 단계까지 진화한 포켓몬은 다이맥스 사탕 3개로 다이맥스를 배워요. 전투마다 한 번, 거대해져서 3번 동안 2배 공격!
+   거다이맥스 모습이 있는 포켓몬(리자몽·피카츄·잠만보…)은 전용 그림이 나와요. 사탕은 오늘의 공부·맥스 레이드·보스에서 얻어요 */
+const GMAX={3:10195,6:10196,9:10197,12:10198,25:10199,52:10200,68:10201,94:10202,99:10203,131:10204,133:10205,143:10206,569:10207,809:10208,812:10209,815:10210,818:10211,823:10212,826:10213,834:10214,839:10215,841:10216,842:10217,844:10218,849:10219,851:10220,858:10221,861:10222,869:10223,879:10224,884:10225,892:10226,890:10190};
+const DCANDY_NEED=3;
+function gmaxPid(id){ const a=PK[id]||[]; for(let i=a.length-1;i>=0;i--)if(GMAX[a[i]])return GMAX[a[i]]; return null; }
+const canDmax=id=>pkOn()&&!!PK[id]&&caught(id)&&monStage(id)>=maxStage(id);
+const hasDmax=id=>!!(S.dex&&S.dex[id]&&S.dex[id].dmax);
+const dmaxWord=id=>gmaxPid(id)?'거다이맥스':'다이맥스';
+function dmaxSVG(id,sil){ const pid=gmaxPid(id)||pkId(id,maxStage(id));
+  return `<svg class="mon-svg pk dmaxsvg ${sil?'pksil':''}" viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="40" ry="6" fill="rgba(160,20,60,.35)"/><image href="${pkImg(pid)}" x="2" y="0" width="116" height="116" preserveAspectRatio="xMidYMid meet"/></svg>`; }
+function dmaxPanel(id){
+  if(!pkOn()||!PK[id]||!caught(id))return ''; const n=adv().items.dcandy||0, w=dmaxWord(id);
+  if(hasDmax(id))return `<div class="dmaxbox on"><div class="dm-art">${dmaxSVG(id)}</div><div><b>🌀 ${w} 가능!</b><span class="small">함께 싸울 때 전투 화면의 「🌀 다이맥스!」 버튼을 누르면 거대해져서 3번 동안 2배 공격해요 (전투마다 한 번)</span></div></div>`;
+  if(!canDmax(id))return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w}</b><span class="small">마지막 단계까지 진화하면 다이맥스 사탕 ${DCANDY_NEED}개로 배울 수 있어요</span></div></div>`;
+  return `<div class="dmaxbox"><div class="dm-art">${dmaxSVG(id,true)}</div><div><b>🌀 ${w}를 배울 수 있어요!</b><span class="small">🍬 다이맥스 사탕 ${n} / ${DCANDY_NEED} · 사탕은 오늘의 공부·맥스 레이드·보스·상점에서</span>
+    <button class="btn seal dexbtn" data-dmax="${id}">${n>=DCANDY_NEED?`🍬 사탕 ${DCANDY_NEED}개 주기`:`🍬 사탕이 ${DCANDY_NEED-n}개 더 필요해요`}</button></div></div>`;
+}
+function unlockDmax(id){
+  const A=adv(); if(!canDmax(id)||hasDmax(id))return;
+  if((A.items.dcandy||0)<DCANDY_NEED){ toast(`🍬 다이맥스 사탕이 ${DCANDY_NEED-(A.items.dcandy||0)}개 더 필요해요`); sBad(); return; }
+  A.items.dcandy-=DCANDY_NEED; dex()[id].dmax=true; addHeroXp(20); save();
+  const nm=monName(id), w=dmaxWord(id);
+  openModal(`<div class="result-title">${esc(nm)}의 몸이 커진다…!</div><div class="evo dmevo"><div class="evo-a">${monArt(id)}</div><div class="evo-b">${dmaxSVG(id)}</div><div class="eq-burst evo-burst"></div></div>
+    <div class="eq-name evo-name">🌀 ${w}를 배웠어요!</div><p class="small">전투에서 함께 싸울 때 「🌀 다이맥스!」 버튼을 눌러 보세요</p><div class="row"><button class="btn seal" data-close="1">최고야!</button></div>`);
+  sfx('shing',{vol:.8}); growl(1.2,.4); setTimeout(()=>{ boom(.8,80,.9); sWin(); confetti(); say(w+'!'); },2300);
+}
+/* 전투 중 다이맥스: 전투마다 한 번, 파트너가 3번 공격하는 동안 */
+function doDmax(){
+  if(!B||B.over||B.dmaxUsed||!B.lead||!hasDmax(B.lead))return;
+  B.dmaxUsed=true; B.dmaxTurns=3; const pe=$('#bPartner'), w=dmaxWord(B.lead);
+  pe.innerHTML=dmaxSVG(B.lead); pe.classList.add('dmaxed');
+  flash('radial-gradient(circle,rgba(255,60,110,.0) 20%,rgba(160,10,50,.85))',1,1100); shake(16,600); boom(.9,70,1); growl(1.1,.45); vib([60,40,90]);
+  floatAt(`🌀 ${w}!`,'info big2','30%','14%'); say(w+'!'); drawBattle();
+}
+function dmaxEnd(){ if(!B)return; const pe=$('#bPartner'); pe.classList.remove('dmaxed'); if(B.lead)pe.innerHTML=monArt(B.lead); floatAt('다이맥스가 풀렸다','info','8%','30%'); poof(); drawBattle(); }
+/* 맥스 레이드 배틀: 하루 3번, 거대한 포켓몬과 싸워 다이맥스 사탕을 얻어요 */
+function raidDay(){ if(!S.raid||S.raid.day!==today())S.raid={day:today(),n:0}; return S.raid; }
+const RAID_MAX=3;
+function startRaid(){
+  if(!pkOn()){ toast('맥스 레이드는 포켓몬 모드에서 할 수 있어요'); return; }
+  const R=raidDay(); if(R.n>=RAID_MAX){ toast('오늘 레이드는 다 했어요. 내일 또 도전해요! 🌙'); return; }
+  if(!studyGate())return;
+  const ps=poolSet(), all=HMON_ORDER.filter(id=>PK[id]&&ps.has(HMON[id].c)), gm=all.filter(gmaxPid);
+  const id=pick(Math.random()<.75&&gm.length?gm:all), nm=stageName(id,maxStage(id));
+  navOverlay();
+  openModal(`<div class="result-title">🌀 맥스 레이드 배틀!</div><div class="raidden"><div class="rd-art">${dmaxSVG(id,true)}</div></div>
+    <p class="story">포켓몬 굴에서 붉은 빛기둥이 솟아올라요!<br>거대한 포켓몬의 그림자가 보여요… 정체는?<br><span class="small">체력이 아주 많아요. 이기면 🍬 다이맥스 사탕을 얻고, 잡을 수도 있어요 · 오늘 남은 횟수 ${RAID_MAX-R.n}</span></p>
+    <div class="row"><button class="btn seal" data-raidgo="${id}">⚔️ 도전!</button><button class="btn" data-close="1">다음에</button></div>`);
+  say('맥스 레이드 배틀이다!'); growl(.9,.35);
 }
 
 /* ================= 전투 전에 함께 싸울 한자몬 고르기 ================= */
@@ -2941,6 +3037,7 @@ function huntGrounds(){
   const wild=HMON_ORDER.filter(id=>HMON[id].wild), open=advProgress()>=1||(advLv().best||0)>=1;
   if(wild.length)g.push({k:'wild',name:'깊은 숲',bg:['#9ED3A0','#2F6B3F'],open,mons:wild,w:1,wild:true,hint:open?'':`${WORLDS[0].boss[1]}${josa(WORLDS[0].boss[1])} 이기면 열려요`});
   g.forEach(x=>HMON_ORDER.forEach(id=>{ if(HMON[id].zone===x.k&&!x.mons.includes(id))x.mons.push(id); }));
+  { const ps=poolSet(); g.forEach(x=>{ const f=x.mons.filter(id=>ps.has(HMON[id].c)); if(f.length)x.mons=f; }); }
   return g; }
 function masteryInfo(){ const R=srs(), cs=CH.filter(o=>o.lv===S.level); return {n:cs.filter(o=>R[o.c]&&R[o.c].box>=4).length,total:cs.length}; }
 function renderHunt(){
@@ -2972,7 +3069,7 @@ function huntDeck(){
 function winHunt(){
   if(B.trainer){ cancelAnimationFrame(rafId); return winTrainerStage(); }
   const A=adv(), D=diff(), id=monOf(B.m);
-  const loot=[rollItem()]; if(D.need>1&&Math.random()<.5)loot.push(rollItem()); loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
+  const loot=[rollItem()]; if(D.need>1&&Math.random()<.5)loot.push(rollItem()); if(B.raid){ loot.push('dcandy'); if(Math.random()<.4)loot.push('dcandy'); addHeroXp(15); } loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
   const il=ILVL[ADV.id]||ILVL['8'], drops=[];
   if(Math.random()<(D.need>1?.6:.4)){ const it=rollItem2(il[Math.min(il.length-1,B.w)],D.need>1?.15:0); if(addToBag(it))drops.push(it); }
   const stars={easy:2,normal:3,hard:5}[S.diff]||3; addStars(stars); bump('hunt'); partyList().forEach(id=>addXp(id,3)); if(B.lead&&!inParty(B.lead))addXp(B.lead,3); addHeroXp(5); qstat().hunt++; S.hunts=(S.hunts||0)+1; save();
@@ -3324,7 +3421,7 @@ function beginBattle(arg){
   let w,s,W,boss,last,m,deck;
   let shiny=false, tr=null, tidx=0;
   if(hunt&&arg.trainer){ tr=arg.trainer; tidx=arg.idx||0; const T=TRAINERS[tr], id=T.party[tidx], R=WREG.find(x=>x.k==='w'+T.w)||WREG[0]; w=T.w; s=0; W={name:T.n,bg:R.g?[R.g,R.g2]:['#9ED47A','#78BD5A']}; boss=!!HMON[id].boss; last=false; m=['@'+id,HMON[id].n]; deck=huntDeck(); }
-  else if(hunt){ const h=arg.mon?(()=>{ const G=huntGrounds(); return {g:G.find(x=>x.k===S.huntG)||G[0],id:arg.mon,m:['@'+arg.mon,HMON[arg.mon].n],shiny:!!arg.shiny}; })():huntPick(); w=h.g.w; s=0; W={name:h.g.name,bg:h.g.bg}; boss=!!HMON[h.id].boss; last=false; m=h.m; deck=huntDeck(); shiny=!!h.shiny; }
+  else if(hunt){ const h=arg.mon?(()=>{ const G=huntGrounds(); return {g:G.find(x=>x.k===S.huntG)||G[0],id:arg.mon,m:['@'+arg.mon,arg.raid?'거대 '+stageName(arg.mon,maxStage(arg.mon)):HMON[arg.mon].n],shiny:!!arg.shiny}; })():huntPick(); w=h.g.w; s=0; W={name:h.g.name,bg:h.g.bg}; boss=!!HMON[h.id].boss; last=false; m=h.m; deck=huntDeck(); shiny=!!h.shiny; }
   else { [w,s]=arg; W=WORLDS[w]; boss=s===KS-1; last=w===WORLDS.length-1&&boss; m=boss?W.boss:W.mons[s]; deck=questDeck(w,s); }
   const max=Math.round(Math.max(ADV.hits*(boss?2:1),deck.length)*{'8':10,'7-2':18,'7':28}[ADV.id]*D.hp), HS=heroStats();
   B={w,s,boss,last,m,hp:max,max,ph:HS.hp,pmax:HS.hp,hs:HS,shield:0,charge:0,deck,wrongPen:ADV.wrong,
@@ -3334,10 +3431,11 @@ function beginBattle(arg){
   { const gid=monOf(m); if(gid){ B.max=B.hp=Math.round(B.max*[1,1,1.15,1.3,1.5][HMON[gid].rar||1]); } }   // 등급이 높을수록 튼튼
   if(!hunt){ const r=advLv().round||1; B.round=r; if(r>1){ B.max=B.hp=Math.round(B.max*(1+.4*(r-1))); B.dur*=Math.max(.6,1-.05*(r-1)); B.dmgF=1+.25*(r-1); } }
   if(arg&&arg.ambush)B.hp=Math.round(B.max*.8);
+  if(arg&&arg.raid){ B.raid=true; B.max=B.hp=Math.round(B.max*4); B.dmgF=(B.dmgF||1)*1.3; }
   document.querySelectorAll('#bField .hball,#bField .proj,#bField .dmg,#bField .float').forEach(x=>x.remove()); $('#bMsg').classList.remove('ko');
   const f=$('#bField'); f.style.setProperty('--w1',W.bg[0]); f.style.setProperty('--w2',W.bg[1]);
   $('#barTitle').textContent=hunt?`🏹 ${W.name} 사냥 · ${D.n}`:`${W.name} · ${boss?'보스':(s+1)+'단계'}`;
-  const mid=monOf(m); $('#bName').innerHTML=esc(m[1])+(mid?' '+elTag(mid)+` <span class="gtag" style="--gc:${monRar(mid).c}">${'★'.repeat(HMON[mid].rar||1)} ${monRar(mid).n}</span>`:'')+(B.round>1?` <span class="gtag" style="--gc:#E8453C">🔥${B.round}단계</span>`:''); $('#bMon').className='emon'+(boss?' boss':'')+(mid?' hm':''); $('#bMon').innerHTML=`<span class="e">${monVis(m)}</span>`; if(shiny){ const sv=$('#bMon .e svg'); if(sv)sv.classList.add('shiny'); }
+  const mid=monOf(m); $('#bName').innerHTML=esc(m[1])+(mid?' '+elTag(mid)+` <span class="gtag" style="--gc:${monRar(mid).c}">${'★'.repeat(HMON[mid].rar||1)} ${monRar(mid).n}</span>`:'')+(B.round>1?` <span class="gtag" style="--gc:#E8453C">🔥${B.round}단계</span>`:''); $('#bMon').className='emon'+(boss?' boss':'')+(mid?' hm':''); $('#bMon').innerHTML=`<span class="e">${monVis(m)}</span>`; if(shiny){ const sv=$('#bMon .e svg'); if(sv)sv.classList.add('shiny'); } if(B.raid&&mid){ $('#bMon .e').innerHTML=dmaxSVG(mid); $('#bMon').classList.add('raid'); } $('#bPartner').classList.remove('dmaxed');
   $('#bPartner').innerHTML=''; B.pc=0; B.lead=null; B.solo=false;
   $('#bHero').innerHTML=heroSVG(); $('#bHero').getAnimations?.().forEach(a=>a.cancel());
   $('#bPrompt').innerHTML='<div class="tag">준비!</div>'; $('#bOpts').innerHTML='';
@@ -3367,7 +3465,7 @@ function drawBattle(){
   $('#bHero').classList.toggle('shielded',B.shield>0);
   const A=adv();
   $('#bItems').innerHTML=Object.entries(ITEMS).map(([k,it])=>`<button class="ibtn ${A.items[k]?'':'zero'}" data-item="${k}" aria-label="${it.n}">${it.e}<b>${A.items[k]||0}</b></button>`).join('');
-  $('#bSpecial').hidden=!B.ready;
+  $('#bSpecial').hidden=!B.ready; { const db=$('#bDmax'); if(db)db.hidden=!(B.lead&&hasDmax(B.lead)&&!B.dmaxUsed&&!B.over&&!B.choosing); }
   { const cb=$('#bCatch'), id=monOf(B.m), can=!!id&&!B.trainer&&(!caught(id)||(B.shiny&&!dex()[id].shiny)); cb.hidden=!can||B.over; if(can&&!B.over){ cb.textContent=catchBtnText(); cb.classList.toggle('hot',B.hp/B.max<=.35); } }
 }
 function floatAt(txt,cls,x,y){
@@ -3515,7 +3613,7 @@ async function answerBattle(btn){
     else say(pick(PRAISE));
     await heroStrike(Math.max(1,Math.round((crit?B.hs.atk*2:B.hs.atk)*B.gf.atk)),crit);
     if(!B||B.over)return;
-    B.pc=(B.pc||0)+1; if(B.pc>=2&&(B.lead||(!B.solo&&partyList().length))){ B.pc=0; await sleep(120); await partnerAttack(); if(!B||B.over)return; }
+    B.pc=(B.pc||0)+1; if(B.pc>=(B.dmaxTurns>0?1:2)&&(B.lead||(!B.solo&&partyList().length))){ B.pc=0; await sleep(120); await partnerAttack(); if(!B||B.over)return; }
     await sleep(150);
     if(B.paused)B.pendingNext=true; else nextBQ();
   }else{
@@ -3591,7 +3689,7 @@ function winBattle(){
   cancelAnimationFrame(rafId);
   if(B.hunt)return winHunt();
   const A=adv(), AL=advLv(), W=WORLDS[B.w], k=skey(B.w,B.s); AL.cleared[k]=true;
-  const loot=[rollItem()]; if(B.boss||Math.random()<.3)loot.push(rollItem()); if(B.boss){ loot.push('sball'); if(Math.random()<.3)loot.push('evostone'); } loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
+  const loot=[rollItem()]; if(B.boss||Math.random()<.3)loot.push(rollItem()); if(B.boss){ loot.push('sball'); if(pkOn())loot.push('dcandy'); if(Math.random()<.3)loot.push('evostone'); } loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
   let gear=null; const drops=[], il=({'8':[1,2,2,3],'7-2':[3,3,4,4,5],'7':[5,5,6,6,7,7]})[ADV.id][B.w]+((B.round||1)-1);
   if(B.boss&&!A.gear.includes(W.gear)){ A.gear.push(W.gear); const it=uniqueItem(W.gear); A.inv.push(it);
     if(itemScore(it)>itemScore(equipped()[it.slot])){ A.eq[it.slot]=it.id; gear=it; } else { it.isNew=true; drops.push(it); } }
@@ -3636,7 +3734,9 @@ const addDays=(s,n)=>{ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n)
 const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 function exam(){
   if(!S.exam)S.exam={date:'2026-11-28',level:'7-2'};
-  if(!S.exam.kj){ S.exam.kj=1; S.exam.level='7-2'; S.plan=null; }   // 대한검정회 7급 (50자)   // 11월 28일 시험은 7급 (부모님이 직접 바꾸면 그대로 둠)
+  if(!S.exam.kj){ S.exam.kj=1; S.exam.level='7-2'; S.plan=null; }
+  if(!S.exam.kj6){ S.exam.kj6=1; S.exam.level='6'; S.exam.date='2027-02-27'; S.exam.user=false; S.plan=null;
+    const R=srs(); [...(KJ8+KJ7)].forEach((c,i)=>{ if(!R[c]||R[c].box<3)R[c]={box:3,due:addDays(today(),2+i%10)}; }); }   // 7급 합격! 다음 목표는 6급 (70자)   // 대한검정회 7급 (50자)   // 11월 28일 시험은 7급 (부모님이 직접 바꾸면 그대로 둠)
   return S.exam; }
 function srs(){
   if(!S.srs){ S.srs={}; Object.entries(S.stat).forEach(([c,s])=>{ if(BY[c]&&s.r>=2&&s.w===0)S.srs[c]={box:2,due:addDays(today(),1)}; }); }
@@ -3727,7 +3827,7 @@ function renderDaily(){
   }
   // 끝
   const R=srs(), tomorrow=addDays(today(),1), dueT=examPool().filter(c=>R[c]&&R[c].due<=tomorrow).length;
-  if(!P.done){ P.done=true; addStars(5); bump('daily'); addHeroXp(15); save(); sWin(); confetti(); say(P.fresh.length+P.review.length+(P.words||[]).length?'오늘 공부 끝! 정말 잘했어!':'오늘은 복습할 한자가 없어요!'); }
+  if(!P.done){ P.done=true; addStars(5); bump('daily'); addHeroXp(15); if(pkOn()){ adv().items.dcandy=(adv().items.dcandy||0)+1; setTimeout(()=>{ toast('🍬 오늘 공부 선물: 다이맥스 사탕 1개!'); sparkle(); },2500); } save(); sWin(); confetti(); say(P.fresh.length+P.review.length+(P.words||[]).length?'오늘 공부 끝! 정말 잘했어!':'오늘은 복습할 한자가 없어요!'); }
   el.innerHTML=`<div class="panel" style="text-align:center"><div class="result-big">🎉</div><div class="result-title">오늘 공부 끝!</div>
     <p class="story">새 한자 ${P.fresh.length}개 · 복습 ${P.review.length}개 · 낱말 ${(P.words||[]).length}개${DY.total?` · 한 번에 맞힘 ${DY.ok}개`:''}<br>내일 복습할 한자: ${dueT}개 · 시험까지 ${ddayText()}</p>
     <div class="row"><button class="btn grape" data-go="adv">⚔️ 모험하러 가기</button><button class="btn" data-go="home">처음으로</button></div></div>`;
@@ -3946,6 +4046,10 @@ document.addEventListener('click',e=>{
   if(t.dataset.item){ useItem(t.dataset.item); return; }
   if(t.id==='bCatch'){ midCapture(); return; }
   if(t.id==='bSpecial'){ startSpecial(); return; }
+  if(t.id==='bDmax'){ doDmax(); return; }
+  if(t.dataset.dmax){ unlockDmax(t.dataset.dmax); return; }
+  if(t.id==='wRaid'||t.dataset.raid){ startRaid(); return; }
+  if(t.dataset.raidgo){ const id=t.dataset.raidgo, fromWorld=cur==='world'; raidDay().n++; if(!S.huntG)S.huntG='w0'; save(); closeModal(true); navCloseOverlay(); setTimeout(()=>go('battle',{hunt:true,world:fromWorld,mon:id,raid:true}),150); return; }
   if(t.id==='backBtn'){ navBack(); return; }
   if(t.id==='mClose'){ closeModal(); return; }
   if(t.id==='wAnim'&&writer){ writer.cancelQuiz(); writer.animateCharacter({onComplete:()=>{ setTimeout(()=>{writer.hideCharacter();quizW()},500) }}); return; }
@@ -3972,7 +4076,8 @@ $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal')closeModal();
 })();
 
 if(!LEVELS.find(L=>L.id===S.level&&L.ready))S.level='8';
-if(!S.kjInit){ S.kjInit=1; S.level='7-2'; S.plan=null; }   // 대한검정회 7급 범위로 시작
+if(!S.kjInit){ S.kjInit=1; S.level='7-2'; S.plan=null; }
+if(!S.kj6Init){ S.kj6Init=1; S.level='6'; S.plan=null; }   // 6급 범위로   // 대한검정회 7급 범위로 시작
 applyPk(); pkPatchAdvs(); setTimeout(pkTopUp,2500);
 try{ history.replaceState({scr:'home',d:0,base:true},''); history.pushState({scr:'home',d:0},''); }catch(e){}
 loadVoices(); renderTop(); go('home');
