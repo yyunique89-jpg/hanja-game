@@ -3684,6 +3684,28 @@ function openNode(w,s){
     <div class="row"><button class="btn grape" data-battle="${w},${s}">⚔️ 싸우기!</button><button class="btn" data-close="1">지도 보기</button></div>`);
 }
 
+/* ================= 전투 균형: 땅(단계)과 포켓몬 등급에 맞춘 상대 레벨 =================
+   상대 레벨 = 땅의 레벨 + 등급·트레이너·체육관·레이드 보너스.
+   상대 체력은 "정답 몇 번에 쓰러지나"(일반 4 · 레어 5 · 에픽 6 · 전설 8, 보스 1.5배, 레이드 2배)로,
+   상대 공격은 "몇 대 맞으면 쓰러지나"(일반 10 · 레어 9 · 에픽 8 · 전설 8)로 정해요.
+   용사가 그 땅 수준보다 세면 조금 유리하지만(절반만 반영) 한 방에 끝나지는 않아요.
+   상대는 내가 2번(레이드는 3번) 공격할 때마다 반격하고, 늦게 답하면 힘을 모아 크게 공격해요. */
+const ZLV={w0:3,w1:6,w2:9,w3:12,wild:11,hcave:13,ga0:14,ga1:17,ga2:20,ga3:23,ga4:26,gcave:25};
+function battleTune(){
+  const id=monOf(B.m), rar=id?(HMON[id].rar||1):(B.boss?3:1), D=diff(), HS=B.hs, r=B.round||1; let L;
+  if(B.trainer){ const T=TRAINERS[B.trainer]; L=(T.reg==='galar'?14:3)+T.w*3+2+(T.badge?4:0)+(T.king?6:0)+(T.minion?1:0)+B.tidx; }
+  else if(B.hunt)L=ZLV[S.huntG]!=null?ZLV[S.huntG]:3+B.w*3;
+  else L=({'8':2,'7-2':10,'7':18}[ADV.id]||2)+B.w*2+B.s*.4+(r-1)*4;
+  L=Math.max(1,Math.round(L+(rar-1)*1.5+(B.raid?4:0)+(B.boss?1:0))); B.elv=L;
+  const pm=HMON_ORDER.filter(caught).map(p=>monStats(p).atk).sort((a,b)=>b-a)[0]||0;
+  const act=HS.atk*(1+HS.crit/100)+(pm?(HS.atk*.4+pm)/2:0), ex=(10+2*L)*1.1+((10+2*L)*.4+10+L)/2, dref=Math.sqrt(act*ex);
+  const gym=B.trainer&&TRAINERS[B.trainer].badge, N=[0,4,5,6,8][rar]*(B.boss?1.5:1)*(B.raid?2:1)+(gym?1:0);
+  B.max=B.hp=Math.max(10,Math.round(N*dref*D.hp*(1+.25*(r-1))));
+  const eh=HS.hp*(60+HS.def)/60, exh=(80+6*L)*(60+L)/60, T=B.raid?11:[0,10,9,8,8][rar]-(B.boss?1:0);
+  B.hit=Math.sqrt(eh*exh)/T*({easy:.7,normal:1,hard:1.3}[S.diff]||1);
+  B.every=B.raid?3:2; B.turn=0;
+  B.dur=[0,12,11,10,9][rar]*(B.boss?.85:1)*gaugeSlow()*D.dur*Math.max(.6,1-.05*(r-1));
+}
 let B=null, rafId=0, spWriter=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3703,11 +3725,12 @@ function beginBattle(arg){
   { const gid=monOf(m); if(gid){ B.max=B.hp=Math.round(B.max*[1,1,1.15,1.3,1.5][HMON[gid].rar||1]); } }   // 등급이 높을수록 튼튼
   if(!hunt){ const r=advLv().round||1; B.round=r; if(r>1){ B.max=B.hp=Math.round(B.max*(1+.4*(r-1))); B.dur*=Math.max(.6,1-.05*(r-1)); B.dmgF=1+.25*(r-1); } }
   if(arg&&arg.ambush)B.hp=Math.round(B.max*.8);
-  if(arg&&arg.raid){ B.raid=true; B.max=B.hp=Math.round(B.max*4); B.dmgF=(B.dmgF||1)*1.3; }
+  if(arg&&arg.raid){ B.raid=true; B.dmgF=(B.dmgF||1)*1.15; }
+  battleTune(); if(arg&&arg.ambush)B.hp=Math.round(B.max*.8);
   document.querySelectorAll('#bField .hball,#bField .proj,#bField .dmg,#bField .float').forEach(x=>x.remove()); $('#bMsg').classList.remove('ko');
   const f=$('#bField'); f.style.setProperty('--w1',W.bg[0]); f.style.setProperty('--w2',W.bg[1]);
   $('#barTitle').textContent=hunt?`🏹 ${W.name} 사냥 · ${D.n}`:`${W.name} · ${boss?'보스':(s+1)+'단계'}`;
-  const mid=monOf(m); $('#bName').innerHTML=esc(m[1])+(mid?' '+elTag(mid)+` <span class="gtag" style="--gc:${monRar(mid).c}">${'★'.repeat(HMON[mid].rar||1)} ${monRar(mid).n}</span>`:'')+(B.round>1?` <span class="gtag" style="--gc:#E8453C">🔥${B.round}단계</span>`:''); $('#bMon').className='emon'+(boss?' boss':'')+(mid?' hm':''); $('#bMon').innerHTML=`<span class="e">${monVis(m)}</span>`; if(shiny){ const sv=$('#bMon .e svg'); if(sv)sv.classList.add('shiny'); } if(B.raid&&mid){ $('#bMon .e').innerHTML=dmaxSVG(mid); $('#bMon').classList.add('raid'); } $('#bPartner').classList.remove('dmaxed');
+  const mid=monOf(m); $('#bName').innerHTML=esc(m[1])+` <span class="lvtag">Lv.${B.elv}</span>`+(mid?' '+elTag(mid)+` <span class="gtag" style="--gc:${monRar(mid).c}">${'★'.repeat(HMON[mid].rar||1)} ${monRar(mid).n}</span>`:'')+(B.round>1?` <span class="gtag" style="--gc:#E8453C">🔥${B.round}단계</span>`:''); $('#bMon').className='emon'+(boss?' boss':'')+(mid?' hm':''); $('#bMon').innerHTML=`<span class="e">${monVis(m)}</span>`; if(shiny){ const sv=$('#bMon .e svg'); if(sv)sv.classList.add('shiny'); } if(B.raid&&mid){ $('#bMon .e').innerHTML=dmaxSVG(mid); $('#bMon').classList.add('raid'); } $('#bPartner').classList.remove('dmaxed');
   $('#bPartner').innerHTML=''; B.pc=0; B.lead=null; B.solo=false;
   $('#bHero').innerHTML=heroSVG(); $('#bHero').getAnimations?.().forEach(a=>a.cancel());
   $('#bPrompt').innerHTML='<div class="tag">준비!</div>'; $('#bOpts').innerHTML='';
@@ -3877,7 +3900,7 @@ async function answerBattle(btn){
   const op=B.q.options[+btn.dataset.bk];
   if(op.correct){
     B.lock=true; btn.classList.add('right'); if(B.first){ record(B.q.chars,true); addHeroXp(1); qstat().correct++; }
-    B.combo++; B.charge=Math.max(0,B.charge-.3); drawBattle(); save();
+    B.combo++; B.charge=Math.max(0,B.charge-.15); drawBattle(); save();
     // 어려움: 두 문제를 연속으로 맞혀야 한 번 공격
     if(B.need>1){ B.streak++; if(B.streak<B.need){ floatAt(`✓ ${B.streak}/${B.need} 한 문제 더!`,'info need','36%','20%'); say(pick(PRAISE)); await sleep(650); if(!B||B.over)return; if(B.paused)B.pendingNext=true; else nextBQ(); return; } B.streak=0; }
     const crit=Math.random()<critChance();
@@ -3886,6 +3909,7 @@ async function answerBattle(btn){
     await heroStrike(Math.max(1,Math.round((crit?B.hs.atk*2:B.hs.atk)*B.gf.atk)),crit);
     if(!B||B.over)return;
     B.pc=(B.pc||0)+1; if(B.pc>=(B.dmaxTurns>0?1:2)&&(B.lead||(!B.solo&&partyList().length))){ B.pc=0; await sleep(120); await partnerAttack(); if(!B||B.over)return; }
+    B.turn=(B.turn||0)+1; if(B.turn>=(B.every||3)){ B.turn=0; await sleep(250); if(!B||B.over)return; floatAt('💢 반격!','info','58%','16%'); await monsterAttack(false,true); return; }
     await sleep(150);
     if(B.paused)B.pendingNext=true; else nextBQ();
   }else{
@@ -3897,9 +3921,9 @@ async function answerBattle(btn){
     if(B.charge>=1)monsterAttack(false);
   }
 }
-async function monsterAttack(timeout){
+async function monsterAttack(timeout,counter){
   if(!B||B.over)return;
-  B.lock=true; B.charge=0; if(timeout&&B.first&&B.q){ record(B.q.chars,false,B.q.kind==='독음'); B.deck.splice(Math.min(2,B.deck.length),0,B.item); } B.combo=0; B.streak=0; drawBattle();
+  B.lock=true; B.charge=0; if(timeout&&B.first&&B.q){ record(B.q.chars,false,B.q.kind==='독음'); B.deck.splice(Math.min(2,B.deck.length),0,B.item); } if(!counter){ B.combo=0; B.streak=0; } drawBattle();
   const e=$('#bMon .e'), hero=$('#bHero');
   const hr=hero.getBoundingClientRect(), mr=e.getBoundingClientRect(), dx=Math.max(0,mr.left-hr.right+hr.width*.35);
   growl(.45,.32);
@@ -3913,9 +3937,9 @@ async function monsterAttack(timeout){
     floatAt('🛡️ 막았다!','info','6%','30%'); shake(5); vib(20); say('방패로 막았다!');
     hero.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'none'}],{duration:260});
   }else{
-    const base={'8':16,'7-2':28,'7':42}[ADV.id]*(1+B.w*.08)*(B.boss?1.4:1)*(B.last?1.2:1)*(B.dmgF||1), dmg=Math.max(1,Math.round(base*60/(60+B.hs.def+(B.lead?monStats(B.lead).def:0))*B.gf.hurt));
+    const base=B.hit*(B.last?1.2:1)*(B.dmgF||1), dmg=Math.max(1,Math.round(base*60/(60+B.hs.def+(B.lead?monStats(B.lead).def*.5:0))*B.gf.hurt));
     B.ph-=dmg; floatAt(`-${dmg}`,'phurt','10%','30%'); sfx('bite',{vol:.9}); sfx(pick(['hurt','hurt2']),{vol:.9}); clawFx(hc.x,hc.y-10);
-    flash('rgba(217,58,43,.9)',.45,320); shake(12,350); vib([30,20,50]); say(timeout?'앗, 늦었어!':'아야!');
+    flash('rgba(217,58,43,.9)',.45,320); shake(12,350); vib([30,20,50]); if(!counter)say(timeout?'앗, 늦었어!':'아야!');
     hero.animate([{transform:'none',filter:'none'},{transform:'translateX(-26px) rotate(-10deg)',filter:'sepia(1) saturate(8) hue-rotate(-40deg) brightness(.9)'},{transform:'none',filter:'none'}],{duration:420,easing:'ease-out'});
     $('#bHearts').animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:300});
   }
