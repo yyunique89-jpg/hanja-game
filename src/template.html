@@ -439,6 +439,39 @@ em.up,.sl em.up{color:#22A065;font-style:normal}.sl em.dn{color:#E8453C}
 .leadc.rec{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,193,46,.4)}
 .rectag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-style:normal;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px}
 .gtag{display:inline-block;font-family:var(--f-body);font-size:12px;padding:1px 8px;border-radius:99px;background:var(--gc);color:#fff;vertical-align:middle;white-space:nowrap}
+.regfx{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-family:'Jua',sans-serif;font-size:30px;pointer-events:none;overflow:hidden}
+.regfx.train{background:linear-gradient(180deg,#2A4D8F,#6FB7F0);animation:regfade 2.1s ease both}
+.regfx.train i{font-style:normal;font-size:96px;animation:regtrain 1.9s ease-in-out both;display:block;transform:scaleX(-1)}
+.regfx.cave{background:#07050E;animation:regfade 1.3s ease both}.regfx.cave b{font-size:70px}
+@keyframes regfade{0%{opacity:0}18%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes regtrain{0%{translate:-70vw 0}100%{translate:70vw 0}}
+.regrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.regc{font:inherit;border:4px solid #BFD2EA;border-radius:20px;background:linear-gradient(160deg,#F5FAFF,#DDEBFA);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:#1D2A48}
+.regc .re{font-size:52px;line-height:1}.regc b{font-size:22px}.regc small{font-size:13px;line-height:1.35;opacity:.8}
+.regc.now{border-color:#22A065;background:linear-gradient(160deg,#EFFFF4,#D2F2DD)}.regc.lock{opacity:.55;filter:grayscale(.6)}
+.cardbox{text-align:left;background:linear-gradient(135deg,#FFF8DC,#FFFDF3);border:3px solid #EBCB6B;border-radius:18px;padding:10px 12px;margin:10px 0;display:flex;flex-direction:column;gap:4px}
+.cardrow{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px;-webkit-overflow-scrolling:touch}
+.cardrow.packrow{justify-content:center;flex-wrap:wrap;overflow:visible;gap:12px}
+.tcg{font:inherit;flex:0 0 auto;width:108px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;color:#1D2A48}
+.tcg img{width:100%;aspect-ratio:245/342;object-fit:cover;border-radius:7px;background:#D8DEE9;box-shadow:0 3px 8px rgba(20,25,45,.3)}
+.tcg.t2 img{box-shadow:0 0 0 2px #2F7BEA,0 3px 8px rgba(20,25,45,.3)}.tcg.t3 img{box-shadow:0 0 0 3px #C2185B,0 0 14px rgba(194,24,91,.55)}
+.tcg.t4 img{box-shadow:0 0 0 3px #F2B705,0 0 18px rgba(242,183,5,.9);animation:tcgglow 1.6s ease-in-out infinite alternate}
+@keyframes tcgglow{to{box-shadow:0 0 0 3px #FFE27A,0 0 30px rgba(255,200,40,1)}}
+.tcg-n{font-size:12px;font-weight:700;line-height:1.2;margin-top:3px}.tcg-s{font-size:11px;line-height:1.2;font-weight:700}
+.tcg-on,.tcg-new,.tcg-dup{position:absolute;top:-6px;left:50%;translate:-50% 0;font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap;z-index:1}
+.tcg-on{background:#22A065}.tcg-new{background:#E8453C}.tcg-dup{background:#6F7E96}
+.packrow .tcg{width:132px}
+.pflip{animation:pflip .7s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pflip{0%{transform:rotateY(90deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.packfx{height:170px;display:flex;align-items:center;justify-content:center}
+.packfx .pack{font-size:110px;animation:packshake .35s ease-in-out infinite alternate}
+@keyframes packshake{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.12)}}
+.tcgbig{display:flex;justify-content:center;margin:8px 0}.tcgbig img{width:min(300px,72vw);border-radius:14px;box-shadow:0 8px 24px rgba(20,25,45,.4)}
+.tcgbig.t4 img{box-shadow:0 0 0 4px #F2B705,0 0 40px rgba(242,183,5,.85)}.tcgbig.t3 img{box-shadow:0 0 0 4px #C2185B,0 0 26px rgba(194,24,91,.55)}
+.albrow{text-align:left;margin-top:10px;border-top:2px dashed #E3E8F0;padding-top:6px}
+.cardflash{position:absolute;left:8%;top:6%;width:150px;border-radius:9px;z-index:6;pointer-events:none;box-shadow:0 0 30px rgba(255,210,60,.95);animation:cardflash 1.7s ease both}
+.cardflash.sm{width:92px;animation-duration:1.5s}
+@keyframes cardflash{0%{transform:scale(.2) rotate(-25deg);opacity:0}25%{transform:scale(1.1) rotate(4deg);opacity:1}75%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.6) translateY(-40px);opacity:0}}
 .wmon{position:absolute;left:0;top:0;width:46px;z-index:2;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 .wmon svg{width:100%;height:auto;display:block;animation:hop 1.2s ease-in-out infinite}
 .wmon .wbang{position:absolute;left:50%;top:-30%;transform:translateX(-50%);font-family:var(--f-display);font-size:26px;color:#E8453C;-webkit-text-stroke:2px #fff;display:none}
@@ -1190,7 +1223,8 @@ function voiceLines(){
   ['한자볼을 골라서 던져 보자!','볼이 없어! 상점에서 사 오자!','앗, 빠져나왔다!','앗, 도망갔다! 볼을 더 준비하자!'].forEach(t=>out.core.add(t));
   LEVELS.forEach(L=>out.core.add(`${L.read} 마스터! 정말 대단해!`));
   ['파티에서 뺐어!','파티가 가득 찼어! 한 마리를 빼 줘','오늘의 공부를 먼저 끝내자!','장비가 약해! 장비창에서 더 좋은 걸 입자!','레벨 업!','두더지를 잡아라!','다 잡았어! 최고야!','잘했어!','빙고 게임 시작!','빙고!','빙고 세 줄! 최고야!','보물 상자를 눌러서 열어 봐!','진화의 돌!','앗, 한자몬이다!','승부다!','또 승부할까?','다시 승부할까?','반짝이는 한자몬이다!','피했다!','아이고!','으앙!','메롱!','누구와 함께 싸울까?','형님! 형님!','형님께 바치는 선물입니다요!','앗! 쫓아온다! 도망가!','휴, 따돌렸다!','기습 공격!','배지 네 개를 모아 오면 상대해 주마!','챔피언이 되었어!','다음 단계가 열렸어!','퀘스트 완료!','퀘스트를 받았어!','다이맥스!','거다이맥스!','맥스 레이드 배틀이다!','다이맥스 사탕!','용사여, 우리 마을을 도와주겠나?','우리 마을에 부탁할 일이 있다네!','계곡에 일이 생겼어! 좀 도와줄래?',...TIERS.map(t=>`${t[2]} 트레이너가 되었어!`)].forEach(t=>out.core.add(t));
-  Object.values(TRAINERS).forEach(T=>{ out.core.add(T.lines[0]); out.core.add(T.win); if(T.bn)out.core.add(`${T.bn} 획득!`); }); NPCS.filter(n=>n.type!=='trainer').forEach(n=>out.core.add(n.lines[0]));
+  Object.values(TRAINERS).forEach(T=>{ out.core.add(T.lines[0]); out.core.add(T.win); if(T.bn)out.core.add(`${T.bn} 획득!`); }); allNpcs().filter(n=>n.type!=='trainer').forEach(n=>out.core.add(n.lines[0])); allNpcs().forEach(n=>{ if(n.gate)out.core.add(n.gate); });
+  ['어디로 갈까?','가라르 지방으로 출발!','한자 왕국으로 출발!','어두운 동굴이다! 조심해!','밖으로 나왔다!','전설의 포켓몬이다!','카드 장착!','카드를 뽑았다!','반짝이는 카드다!','브이맥스 카드다!','포켓몬 카드 팩!'].forEach(t=>out.core.add(t));
   Object.values(GEAR).forEach(g=>out.core.add(`보스를 물리쳤다! ${g.n}${josa(g.n)} 얻었어!`));
   Object.values(ITEMS).forEach(it=>out.core.add(it.n+'!'));
   CH.forEach(o=>{ out[o.lv].add(o.he); if(o.book){ const k='s'+o.lv; (out[k]=out[k]||new Set()); o.book.pages.forEach(t=>out[k].add(storyLine(t))); } });
@@ -1883,7 +1917,7 @@ function monSVG(id,o){
 function elTag(id){ const E=EL[HMON[id].el]; return `<span class="eltag" style="--ec:${E.d}">${E.i} ${E.n}</span>`; }
 
 /* ---- 도감 ---- */
-function dexWhere(id){ const zr=HMON[id].zone&&WREG.find(R=>R.k===HMON[id].zone); if(zr)return `🗺️ 탐험 지도 · ${zr.name}`; if(HMON[id].wild)return '🏹 자유 사냥 · 깊은 숲'; for(const [lid,A] of Object.entries(ADVS))for(const W of A.worlds){ if([...W.mons,W.boss].some(m=>monOf(m)===id))return `${A.name} · ${W.name}`; } return ''; }
+function dexWhere(id){ const zr=HMON[id].zone&&zoneOf(HMON[id].zone); if(zr)return `🗺️ ${zr.rn} · ${zr.name}`; if(HMON[id].wild)return '🏹 자유 사냥 · 깊은 숲'; for(const [lid,A] of Object.entries(ADVS))for(const W of A.worlds){ if([...W.mons,W.boss].some(m=>monOf(m)===id))return `${A.name} · ${W.name}`; } return ''; }
 const lvTag=id=>`<span class="lvtag">Lv.${monLv(id)}</span>`;
 function renderDex(){
   const n=HMON_ORDER.filter(caught).length, ev=HMON_ORDER.filter(isEvo).length, party=partyList();
@@ -1891,7 +1925,7 @@ function renderDex(){
     :`<div class="pslot empty"><span>＋</span><span class="small">아래 도감에서<br>'파티에 넣기'</span></div>`;
   $('#dexBody').innerHTML=`<div class="panel"><div class="dexhead"><div><b>🎒 내 파티</b><span class="small">함께 싸우는 한자몬 ${party.length} / 3 · 번갈아 공격하고, 싸울수록 레벨이 올라 더 세져요 · 💎 진화의 돌 ${adv().items.evostone||0}개</span></div></div>
       <div class="party">${[0,1,2].map(i=>slot(party[i])).join('')}</div></div>
-    <div class="panel dexhead" style="margin-top:14px"><div><b>한자몬 도감</b><span class="small">잡은 한자몬 ${n} / ${HMON_ORDER.length} · 진화 ${ev}</span></div>
+    <div class="panel dexhead" style="margin-top:14px"><div><b>한자몬 도감</b><span class="small">잡은 한자몬 ${n} / ${HMON_ORDER.length} · 진화 ${ev}</span>${pkOn()?`<div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn sun dexbtn" data-album="1">🃏 카드 앨범 · 팩 ${adv().items.cpack||0}개</button></div>`:''}</div>
       <div class="small">물 💧 → 불 🔥 → 쇠 ⚙️ → 나무 🌿 → 흙 🪨 → 물 💧<br>화살표 쪽을 이겨요! 상성이 맞으면 파트너 공격이 2배<br>카드를 누르면 이야기·진화·별명 짓기</div></div>
     <div class="dexgrid">${HMON_ORDER.map(id=>{ const M=HMON[id], c=caught(id), e=isEvo(id), need=evoNeed(id), pt=inParty(id);
       if(!c)return `<div class="dexcard none" data-dexsay="${id}">${monSVG(id,{sil:true})}<b>???</b>${rarTag(id)}<span class="small">${dexWhere(id)}</span></div>`;
@@ -1913,7 +1947,7 @@ function openMon(id,keepNav){
   const lv=monLv(id);
   openModal(`<div class="result-title">${monName(id)} ${lvTag(id)}</div>${elTag(id)}${rarTag(id)} <span class="dexhan"><span class="han" style="font-size:26px">${M.c}</span> ${o.he}</span><div style="margin:6px 0">${statLine(id)}</div>${chain}
     <div class="mastery" style="justify-content:center"><span class="small">Lv.${lv}</span><div class="meter sm" style="width:50%"><i style="width:${xpPct(id)}%"></i></div><span class="small">${lv>=20?'최고 레벨!':`Lv.${lv+1}까지 ${xpNext(lv)-monXp(id)}`}</span></div>
-    ${dmaxPanel(id)}${pkOn()&&PK[id]?pkDexHtml(id):`<div class="mstory"><b>📖 ${M.n} 이야기</b>${M.s||''}</div>`}
+    ${dmaxPanel(id)}${cardPanel(id)}${pkOn()&&PK[id]?pkDexHtml(id):`<div class="mstory"><b>📖 ${M.n} 이야기</b>${M.s||''}</div>`}
     ${evoInfoHtml(id)}
     <div class="row"><button class="btn ${pt?'leaf':'grape'}" data-partner="${id}">${pt?'✓ 파티 (빼기)':'🎒 파티에 넣기'}</button><button class="btn" data-nick="${id}">✏️ 별명</button><button class="btn sun" data-say2="${id}">🔊 듣기</button><button class="btn" data-close="1">닫기</button></div>`);
   if(!keepNav)say(pkOn()&&PK[id]?[monName(id),...pkSayText(id)]:[monName(id),o.he,M.s]);
@@ -2286,7 +2320,7 @@ function openChest(btn){
 }
 
 /* ================= 진화의 돌 · 전리품 이름/그림 ================= */
-const EXTRA={evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'},dcandy:{e:'🍬',n:'다이맥스 사탕',d:'3개로 포켓몬 하나가 다이맥스를 배워요'}};
+const EXTRA={cpack:{e:'🃏',n:'포켓몬 카드 팩',d:'카드 3장! 같은 포켓몬도 카드마다 그림과 힘이 달라요'},evostone:{e:'💎',n:'진화의 돌',d:'한자몬 하나를 바로 진화시켜요'},dcandy:{e:'🍬',n:'다이맥스 사탕',d:'3개로 포켓몬 하나가 다이맥스를 배워요'}};
 const lootIcon=x=>ITEMS[x]?ITEMS[x].e:BALLS[x]?ballIcon(x):(EXTRA[x]||{}).e||'';
 const lootName=x=>(ITEMS[x]||BALLS[x]||EXTRA[x]||{n:x}).n;
 
@@ -2334,7 +2368,7 @@ function evoInfoHtml(id){
 }
 function dexStageLine(id){ const M=HMON[id]; if(M.boss)return '<span class="small">전설 · 진화 없음</span>'; const s=monStage(id), mx=maxStage(id); if(s>=mx)return `<span class="small">🌟 ${s}단계 · 마지막 진화</span>`; const req=evoReq(s), need=Math.min(req,(S.stat[M.c]||{r:0}).r); return `<div class="meter sm"><i style="width:${need/req*100}%"></i></div><span class="small">${s}단계 · ${M.c} ${req-need}번 더 맞히면 ${s+1}단계${adv().items.evostone?' · 💎':''}</span>`; }
 /* ================= 상점: 모은 별로 사요 ================= */
-const PRICE={potion:8,shield:10,scroll:6,hour:12,ball:5,sball:14,mball:45,chest:25,evostone:30,dcandy:40};
+const PRICE={potion:8,shield:10,scroll:6,hour:12,ball:5,sball:14,mball:45,chest:25,evostone:30,dcandy:40,cpack:18};
 function spendStars(n){ if(S.stars<n){ toast(`⭐ ${n-S.stars}개가 모자라요`); sBad(); return false; } S.stars-=n; const c=$('#starChip'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); save(); return true; }
 function shopCard(k,e,n,d,own){ const p=PRICE[k], no=S.stars<p; return `<button class="shopc ${no?'no':''}" data-buy="${k}"><span class="se">${e}</span><b>${n}</b><small>${d}</small><span class="pr">⭐ ${p}</span>${own!=null?`<span class="own">${own}개</span>`:''}</button>`; }
 function renderShop(){
@@ -2342,7 +2376,7 @@ function renderShop(){
   $('#shopBody').innerHTML=`<div class="panel"><div class="dexhead"><div><b>🏪 한자 상점</b><span class="small">모은 별로 사요 · 지갑 ⭐ ${S.stars}</span></div><div class="small">별은 카드·퀴즈·따라 쓰기·모험·사냥에서 모아요<br>장비창에서 안 쓰는 장비를 팔아도 별을 받아요</div></div>
     <div class="sechead">🔵 한자볼</div><div class="shopgrid">${Object.entries(BALLS).map(([k,b])=>shopCard(k,ballIcon(k),b.n,`${b.d} · ${Math.round(b.rate*100)}%`,A.items[k]||0)).join('')}</div>
     <div class="sechead">🎒 싸움 도구</div><div class="shopgrid">${Object.entries(ITEMS).map(([k,it])=>shopCard(k,it.e,it.n,it.d,A.items[k]||0)).join('')}</div>
-    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}${pkOn()?shopCard('dcandy','🍬','다이맥스 사탕','3개로 포켓몬 하나가 다이맥스를 배워요',A.items.dcandy||0):''}</div>${shopGearHtml()}</div>`;
+    <div class="sechead">🎁 보물 상자</div><div class="shopgrid">${shopCard('chest','🎁','장비 상자','무슨 장비가 나올까? 레어도 나와요')}${pkOn()?shopCard('dcandy','🍬','다이맥스 사탕','3개로 포켓몬 하나가 다이맥스를 배워요',A.items.dcandy||0)+shopCard('cpack','🃏','포켓몬 카드 팩','카드 3장! 카드마다 그림과 힘이 달라요',A.items.cpack||0):''}</div>${pkOn()?'<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn sun dexbtn" data-album="1">🃏 카드 앨범 · 팩 뜯기</button></div>':''}${shopGearHtml()}</div>`;
 }
 const ILVL={'8':[1,2,2,3],'7-2':[3,3,4,4,5],'7':[5,5,6,6,7,7]};
 function buy(k){
@@ -2403,19 +2437,18 @@ function lootBox(loot,stars){ return `<div class="loot">${loot.map(x=>`<div><b>$
 /* ================= 탐험 지도: 포켓몬처럼 걸어 다니며 풀숲에서 한자몬을 만나요 =================
    지도는 씨앗 난수로 매번 똑같이 만든다. 요점 사이에 길을 먼저 내고 그 옆은 비워 둔 채 나무·바위를 흩뿌려서, 끊기는 곳이 없다.
    영역 사이는 바위 문으로 막혀 있고, 그 땅의 앞 보스를 이기면 열린다. */
-const WM={W:44,H:34};
-const WREG=[
+let WM={W:44,H:34};
+let WREG=[
   {k:'w0',name:'새싹 숲',x:1,y:16,w:22,h:17,g:'#9ED47A',g2:'#78BD5A',trees:.07,rocks:.02,tall:.15},
   {k:'w1',name:'맑은 계곡',x:25,y:16,w:18,h:17,g:'#A9DEB9',g2:'#79C69B',trees:.05,rocks:.05,tall:.14},
   {k:'w2',name:'도깨비 마을',x:1,y:1,w:17,h:14,g:'#E8D3A6',g2:'#CDB07A',trees:.04,rocks:.02,tall:.11},
   {k:'wild',name:'깊은 숲',x:19,y:1,w:12,h:14,g:'#5E9A5A',g2:'#3D7A44',trees:.15,rocks:.03,tall:.28},
   {k:'w3',name:'어둠의 성',x:32,y:1,w:11,h:14,g:'#8E7FB8',g2:'#6A5A9A',trees:.06,rocks:.07,tall:.14},
 ];
-const WGATES={'2':{w:2,hint:'만만룡을 이기면 도깨비 마을이 열려요'},'3':{w:3,hint:'대왕도깨를 이기면 어둠의 성이 열려요'},'1':{w:1,hint:'산꾸러기를 이기면 다리가 열려요'},'W':{wild:true,hint:'산꾸러기를 이기면 깊은 숲이 열려요'}};
-const WSTART={x:10,y:26};
+let WGATES={'2':{w:2,hint:'만만룡을 이기면 도깨비 마을이 열려요'},'3':{w:3,hint:'대왕도깨를 이기면 어둠의 성이 열려요'},'1':{w:1,hint:'산꾸러기를 이기면 다리가 열려요'},'W':{wild:true,hint:'산꾸러기를 이기면 깊은 숲이 열려요'}};
+let WSTART={x:10,y:26};
 let WMAP=null;
-function buildWorld(){
-  if(WMAP)return WMAP;
+function buildHome(){
   const r=rng(20261011), t=Array.from({length:WM.H},()=>Array(WM.W).fill('T'));
   WREG.forEach(R=>{ for(let y=R.y;y<R.y+R.h;y++)for(let x=R.x;x<R.x+R.w;x++)t[y][x]='.'; });
   for(let y=16;y<33;y++){ t[y][23]='~'; t[y][24]='~'; }
@@ -2439,23 +2472,23 @@ function buildWorld(){
   [[4,4],[13,3],[4,11],[14,11]].forEach(([x,y])=>{ if(!path.has(key(x,y))&&!path.has(key(x-1,y-1))&&!path.has(key(x+1,y-1))){ house(x,y); t[y][x]='h'; } });
   for(let y=2;y<=4;y++)for(let x=35;x<=39;x++)if(!path.has(key(x,y)))t[y][x]='C';
   // 문
-  t[15][9]='2'; t[15][22]='W'; t[15][36]='3'; t[24][23]='1'; t[24][24]='b';
+  t[15][9]='2'; t[15][22]='W'; t[15][36]='3'; t[24][23]='1'; t[24][24]='b'; t[12][28]='O'; t[25][12]='X';   // 별빛 동굴 입구 · 기차역
   // 하루 한 번 줍는 선물
   [[3,30],[20,18],[40,30],[28,20],[3,6],[15,13],[21,3],[29,13],[34,13],[41,8]].forEach(([x,y],i)=>{ if(t[y][x]==='.'||t[y][x]===',')t[y][x]='*'; });
   // 닿지 못하는 외딴 칸은 나무로 덮는다 (보이는데 못 가는 곳이 없게)
-  { const seen=new Set(), q=[[WSTART.x,WSTART.y]], ok=c=>'.,=bSD*G'.includes(c)||!!WGATES[c];
+  { const seen=new Set(), q=[[WSTART.x,WSTART.y]], ok=c=>WWALK.includes(c)||!!WGATES[c];
     while(q.length){ const [x,y]=q.pop(), k=x+','+y; if(seen.has(k)||!t[y]||t[y][x]===undefined||!ok(t[y][x]))continue; seen.add(k); q.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]); }
     for(let y=0;y<WM.H;y++)for(let x=0;x<WM.W;x++)if(ok(t[y][x])&&!WGATES[t[y][x]]&&!seen.has(x+','+y))t[y][x]='T'; }
-  return WMAP={t,path};
+  return {t,path};
 }
 const wTile=(x,y)=>{ const m=buildWorld().t; return (m[y]&&m[y][x])||'T'; };
 const wReg=(x,y)=>WREG.find(R=>x>=R.x&&x<R.x+R.w&&y>=R.y&&y<R.y+R.h)||WREG[0];
-function wGateOpen(g){ const G=WGATES[g]; if(!G)return true; if(((adv().lv['8']||{}).best||0)>=1)return true; const A=ADVS['8'], C=(adv().lv['8']||{cleared:{}}).cleared; const done=w=>!!C[skey(w,A.stages-1)]; return G.wild?done(0):done(G.w-1); }
-function wWalkable(x,y){ const c=wTile(x,y); if(wNpcAt(x,y))return false; if('.,=bSD*G'.includes(c))return true; if(WGATES[c])return wGateOpen(c); return false; }
+function wGateOpen(g){ const G=WGATES[g]; if(!G)return true; if(G.need)return !!G.need(); if(((adv().lv['8']||{}).best||0)>=1)return true; const A=ADVS['8'], C=(adv().lv['8']||{cleared:{}}).cleared; const done=w=>!!C[skey(w,A.stages-1)]; return G.wild?done(0):done(G.w-1); }
+function wWalkable(x,y){ const c=wTile(x,y); if(wNpcAt(x,y))return false; if(WWALK.includes(c))return true; if(WGATES[c])return wGateOpen(c); return false; }
 function wPicked(i){ const P=(S.world&&S.world.picked)||{}; return P.day===today()&&P.ids.includes(i); }
 
 /* ================= NPC · 트레이너 · 체육관 · 트레이너 카드 · 낮밤 · 달리기 · 반짝 한자몬 ================= */
-const NPCS=[
+let NPCS=[
   {id:'tr_w0a',type:'trainer',n:'꼬마 민수',e:'🧒',x:13,y:24,dir:'left',w:0,party:['ssak','ppuri'],reward:6,lines:['한자 승부다! 내 한자몬이 더 세!'],win:'으악, 졌다! 너 진짜 세구나!'},
   {id:'tr_w0b',type:'trainer',n:'소녀 하늘',e:'👧',x:6,y:29,dir:'up',w:0,party:['heukto','haedol'],reward:6,lines:['내 흙토리는 아무도 못 이겨!'],win:'흙토리가 졌어… 다음엔 꼭 이길 거야!'},
   {id:'rest',type:'rest',n:'쉼터 아저씨',e:'👨‍🌾',x:16,y:30,dir:'left',w:0,lines:['힘들지? 하루에 하나씩 물약을 줄게.']},
@@ -2484,7 +2517,7 @@ const GYMS={
   gym_w2:{n:'도깨비 관장 불똥',e:'👹',w:2,party:['hwa','munmun','daewang'],badge:'🏮',bn:'도깨비 배지',reward:28,lines:['도깨비 체육관이다! 불꽃처럼 뜨겁게 가자!'],win:'활활! 도깨비 배지를 받아라!'},
   gym_w3:{n:'어둠 관장 그림자',e:'🦹',w:3,party:['geumnyang','cheolgap','mawang'],badge:'🌑',bn:'어둠 배지',reward:34,lines:['어둠의 성 체육관… 마왕님의 힘을 견딜 수 있겠나?'],win:'…빛이 어둠을 이겼군. 어둠 배지다.'},
 };
-const GYM_DOORS={'18,22':'gym_w0','31,29':'gym_w1','6,13':'gym_w2','40,10':'gym_w3'};
+let GYM_DOORS={'18,22':'gym_w0','31,29':'gym_w1','6,13':'gym_w2','40,10':'gym_w3'};
 const TRAINERS=Object.assign({},GYMS); NPCS.forEach(n=>{ if(n.type==='trainer')TRAINERS[n.id]=n; });
 function beaten(){ return S.beaten||(S.beaten={}); }
 function badges(){ return S.badges||(S.badges={}); }
@@ -2543,11 +2576,11 @@ function winTrainerStage(){
       <div class="row"><button class="btn grape" data-trnext="${tid},${next},${Math.max(1,B.ph)}">계속 싸우기 ⚔️</button></div>`);
     say(`${nm}${josaIG(nm)} 나타났다!`); return; }
   const first=!beaten()[tid]; beaten()[tid]=true; const stars=first?T.reward:Math.round(T.reward/3); addStars(stars); bump('quiz'); S.trWins=(S.trWins||0)+1; addHeroXp(T.king?60:T.badge?30:12); qstat().trainer++;
-  let badgeHtml=''; if(T.king&&!S.champ){ S.champ=true; adv().items.mball=(adv().items.mball||0)+2; badgeHtml=`<div class="badgeget"><span>🏆</span><b>챔피언 등극! 마스터볼 2개</b></div>`; setTimeout(()=>say('챔피언이 되었어!'),2600); }
-  if(T.badge&&!badges()[tid]){ badges()[tid]=true; badgeHtml=`<div class="badgeget"><span>${T.badge}</span><b>${T.bn} 획득!</b></div>`; }
+  let badgeHtml=''; const ck=T.reg==='galar'?'champG':'champ'; if(T.king&&!S[ck]){ S[ck]=true; adv().items.mball=(adv().items.mball||0)+2; badgeHtml=`<div class="badgeget"><span>🏆</span><b>챔피언 등극! 마스터볼 2개</b></div>`; setTimeout(()=>say('챔피언이 되었어!'),2600); }
+  if(T.badge&&!badges()[tid]){ badges()[tid]=true; if(pkOn())adv().items.cpack=(adv().items.cpack||0)+1; badgeHtml=`<div class="badgeget"><span>${T.badge}</span><b>${T.bn} 획득!${pkOn()?' · 🃏 카드 팩 1개':''}</b></div>`; }
   save(); sWin(); confetti(); say(T.win);
   openModal(`<div class="result-big">${T.e}</div><div class="result-title">${T.n}${josa(T.n)} 이겼어요!</div><p class="story">"${T.win}"</p>${badgeHtml}<div class="loot"><div><b>⭐</b>별 ${stars}개</div></div>
-    ${Object.keys(badges()).length>=4&&!S.champ?'<p class="story">🏆 배지 4개를 모두 모았어요! 이제 한자 모험의 어둠의 마왕을 물리치면 챔피언이에요!</p>':''}
+    ${!T.reg&&regBadges('home')>=4&&!S.champ?'<p class="story">🏆 배지 4개를 모두 모았어요! 이제 한자 모험의 어둠의 마왕을 물리치면 챔피언이에요!</p>':''}
     <div class="row"><button class="btn grape" data-go="world">🗺️ 계속 탐험</button><button class="btn" data-go="home">처음으로</button></div>`);
   if(badgeHtml)setTimeout(()=>{ sfx('shing',{vol:.9}); sparkle(); say(`${T.bn} 획득!`); },1200);
 }
@@ -2561,7 +2594,7 @@ function gymEnter(gid){
   say(G.lines[0]);
 }
 function gymExam(gid){
-  const G=GYMS[gid]; setAdv('8'); let cs=worldChars(G.w); if(cs.length<6)cs=pool().map(o=>o.c); const P=CH.filter(o=>poolSet().has(o.c));
+  const G=GYMS[gid]; setAdv('8'); let cs=G.cs?G.cs():worldChars(G.w); if(cs.length<6)cs=pool().map(o=>o.c); const P=CH.filter(o=>poolSet().has(o.c));
   const qs=wsample(cs,Math.min(10,cs.length)).map(c=>pick([qHun,qFind])(c,P)); while(qs.length<10)qs.push(pick([qHun,qFind])(wpick(cs),P));
   GX={gid,qs,i:0,ok:0,lock:false}; showGX();
 }
@@ -2580,11 +2613,11 @@ function answerGX(btn){
 const GX_SCORE=(G,pass)=>`${G.bn} 시험 ${pass?'합격!':'아쉬워요'}`;
 /* ---- 트레이너 카드 ---- */
 function trainerCard(){
-  const bd=badges(), n=HMON_ORDER.filter(caught).length, sh=HMON_ORDER.filter(id=>dex()[id]&&dex()[id].shiny).length, trN=Object.keys(TRAINERS).length, won=Object.keys(beaten()).filter(k=>TRAINERS[k]).length;
+  const bd=badges(), n=HMON_ORDER.filter(caught).length, sh=HMON_ORDER.filter(id=>dex()[id]&&dex()[id].shiny).length, trN=Object.values(TRAINERS).filter(trOk).length, won=Object.keys(beaten()).filter(k=>TRAINERS[k]).length;
   navOverlay();
   openModal(`<div class="tcard"><div class="tc-hero">${heroSVG()}</div><div class="tc-info"><b>🪪 ${esc(heroName())}</b><span class="tc-lv"><b>Lv.${heroLv()}</b> ${trainerTier().e} ${trainerTier().n} 트레이너</span><span class="hxp"><i style="width:${heroXpPct()}%"></i></span><span class="small">${heroLv()>=60?'최고 레벨!':`다음 레벨까지 경험치 ${hxpNext(heroLv())-(S.hxp||0)}`}</span><span class="small">${rankOf(S.earned||0)[2]} · 지금까지 모은 별 ⭐${S.earned||0}</span>
-      <div class="tc-badges">${Object.entries(GYMS).map(([k,G])=>`<span class="tb ${bd[k]?'on':''}" title="${G.bn}">${G.badge}</span>`).join('')}</div>
-      <span class="small">배지 ${Object.keys(bd).length} / 4${Object.keys(bd).length>=4?' · 🏆 모두 모음!':''}</span></div></div>
+      <div class="tc-badges">${gymList().map(([k,G])=>`<span class="tb ${bd[k]?'on':''}" title="${G.bn}">${G.badge}</span>`).join('')}</div>
+      <span class="small">배지 ${Object.keys(bd).length} / ${gymList().length}${Object.keys(bd).length>=gymList().length?' · 🏆 모두 모음!':''}</span></div></div>
     <div class="tcstats">${(()=>{ const h=heroStats(); return `<span>⚔️ 공격력 <b>${h.atk}</b></span><span>🛡️ 방어력 <b>${h.def}</b></span><span>❤️ 체력 <b>${h.hp}</b></span><span>💥 크리티컬 <b>${h.crit}%</b></span>`; })()}</div>
     <div class="row" style="gap:6px">${Object.values(equipped()).map(it=>`<span class="tcgear r${it.rar}" title="${esc(it.n)}">${itemArt?itemArt(it):it.e}</span>`).join('')||'<span class="small">장비 없음</span>'}<button class="btn invbtn" data-go="inv">🎒 장비창</button><button class="btn invbtn" data-go="shop">🏪 상점</button></div>
     <div class="kpis" style="margin-top:10px"><div class="kpi">퀘스트 완료<b>${S.qdone||0}</b></div><div class="kpi">도감<b>${n} / ${HMON_ORDER.length}</b></div><div class="kpi">트레이너 승리<b>${won} / ${trN}</b></div><div class="kpi">사냥<b>${S.hunts||0}</b></div><div class="kpi">반짝 한자몬<b>✨ ${sh}</b></div></div>
@@ -2600,14 +2633,14 @@ let WO=null, wKeyDir=null;
 const WDIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function renderWorld(){
   if(!['8','7-2','6','5-2'].includes(S.level)){ S.level='6'; save(); loadVoices(); toast('탐험 지도는 6급 범위예요'); }
-  setAdv('8'); buildWorld();
+  setRegion(curRegId()); setAdv('8'); buildWorld();
   if(!S.world)S.world={x:WSTART.x,y:WSTART.y,dir:'down',picked:{day:today(),ids:[]},steps:0};
   if(!wWalkable(S.world.x,S.world.y)){ S.world.x=WSTART.x; S.world.y=WSTART.y; }
   const el=$('#worldBody');
-  el.innerHTML=`<div class="whud"><span class="pill" id="wZone"></span><span class="pill" id="wEnc">🏹 ${S.hunts||0}</span><button class="pill btnpill" id="wDiff">${diff().i} ${diff().n}</button><button class="pill btnpill" data-go="dex">🎒 ${partyList().length}/3</button><button class="pill btnpill" data-go="shop">🏪</button><button class="pill btnpill" id="wCard">🪪 Lv.${heroLv()}</button>${pkOn()?`<button class="pill btnpill" id="wRaid">🌀 레이드 ${RAID_MAX-raidDay().n}</button>`:''}<button class="pill btnpill" id="wQuest">📜 ${Object.keys(questBook()).length}${Object.values(questBook()).some(qDone)?' ✅':''}</button><button class="pill btnpill" id="wRun">👟 걷기</button></div>
+  el.innerHTML=`<div class="whud"><span class="pill" id="wZone"></span><span class="pill" id="wEnc">🏹 ${S.hunts||0}</span><button class="pill btnpill" id="wDiff">${diff().i} ${diff().n}</button><button class="pill btnpill" data-go="dex">🎒 ${partyList().length}/3</button><button class="pill btnpill" data-go="shop">🏪</button>${pkOn()?`<button class="pill btnpill" id="wFly">🚕 ${REG.parent?REGIONS[REG.parent].name:REG.name}</button>`:''}<button class="pill btnpill" id="wCard">🪪 Lv.${heroLv()}</button>${pkOn()?`<button class="pill btnpill" id="wRaid">🌀 레이드 ${RAID_MAX-raidDay().n}</button>`:''}<button class="pill btnpill" id="wQuest">📜 ${Object.keys(questBook()).length}${Object.values(questBook()).some(qDone)?' ✅':''}</button><button class="pill btnpill" id="wRun">👟 걷기</button></div>
     <div class="wmap" id="wMap"><canvas id="wCv"></canvas><div class="whero" id="wHero">${heroSVG()}</div><div class="wnight" id="wNight"></div><div class="wflash" id="wFlash"></div><div class="wmsg" id="wMsg"></div>
       <div class="dpad"><button class="dp up" data-dir="up">▲</button><button class="dp left" data-dir="left">◀</button><button class="dp right" data-dir="right">▶</button><button class="dp down" data-dir="down">▼</button></div></div>
-    <p class="small" style="margin-top:8px">풀숲 🌿 을 걸으면 한자몬이 나와요 · 돌아다니는 한자몬은 가까이 가면 쫓아와요(몰래 부딪히면 기습!) · 바위 문은 보스를 이기면 열려요 · 🎁는 하루에 한 번 · 화면을 끌거나 화살표로 걸어요</p>`;
+    <p class="small" style="margin-top:8px">풀숲 🌿 을 걸으면 한자몬이 나와요 · 돌아다니는 한자몬은 가까이 가면 쫓아와요(몰래 부딪히면 기습!) · 바위 문은 보스(가라르는 배지)가 열어 줘요 · 🚉 기차역에서 다른 지방으로 · 동굴은 어두워요 · 🎁는 하루에 한 번 · 화면을 끌거나 화살표로 걸어요</p>`;
   WO={x:S.world.x,y:S.world.y,px:S.world.x,py:S.world.y,dir:S.world.dir||'down',held:null,moving:null,lock:false,last:0,raf:0,sinceEnc:9,run:!!S.wRun&&!!equipped().feet,bang:null,roam:[],lastSpawn:performance.now()-3800};
   const cv=$('#wCv'), map=$('#wMap');
   const resize=()=>{ const w=map.clientWidth, h=map.clientHeight, d=window.devicePixelRatio||1; cv.width=Math.round(w*d); cv.height=Math.round(h*d); cv.style.width=w+'px'; cv.style.height=h+'px'; WO.cw=w; WO.ch=h; WO.d=d; WO.T=w<520?38:46; };
@@ -2643,13 +2676,17 @@ function wArrive(){
   S.world.x=WO.x; S.world.y=WO.y; S.world.dir=WO.dir; const c=wTile(WO.x,WO.y); wZoneTxt(); WO.sinceEnc++;
   if(c==='S'){ WO.lock=true; WO.held=null; sfx('open',{vol:.6}); setTimeout(()=>go('shop'),250); return; }
   if(c==='D'){ WO.lock=true; WO.held=null; sfx('open',{vol:.6}); setTimeout(()=>go('dex'),250); return; }
+  if(c==='X'){ sfx('open',{vol:.6}); save(); travelMenu(); return; }
+  if(c==='O'){ save(); caveEnter(); return; }
+  if(c==='E'){ save(); regionGo(REG.parent,null,'cave'); return; }
+  if(c==='L'){ save(); legendTile(); return; }
   if(c==='G'){ const gid=GYM_DOORS[WO.x+','+WO.y]; if(gid){ gymEnter(gid); return; } }
-  if(c==='*'){ const i=WO.y*WM.W+WO.x; if(!wPicked(i)){ const P=S.world.picked=(S.world.picked&&S.world.picked.day===today())?S.world.picked:{day:today(),ids:[]}; P.ids.push(i); qstat().gift++;
+  if(c==='*'){ const i=wGid(WO.x,WO.y); if(!wPicked(i)){ const P=S.world.picked=(S.world.picked&&S.world.picked.day===today())?S.world.picked:{day:today(),ids:[]}; P.ids.push(i); qstat().gift++;
       const A=adv(); const gift=Math.random()<.6?'ball':Math.random()<.5?'sball':'star'; if(gift==='star'){ addStars(3); wSay('🎁 ⭐ 3개!'); } else { A.items[gift]=(A.items[gift]||0)+1; wSay(`🎁 ${BALLS[gift].n} 1개!`); }
       sfx('coins',{vol:.7}); sparkle(); } }
   save();
   if(wTrainerLOS())return;
-  if(c===','&&WO.sinceEnc>=4&&Math.random()<(dayPhase()==='night'?.21:.16))wEncounter();
+  if((c===','||(REG.dark&&(c==='.'||c==='=')&&Math.random()<.5))&&WO.sinceEnc>=4&&Math.random()<(dayPhase()==='night'?.21:.16))wEncounter();
 }
 function wEncounter(){
   WO.lock=true; WO.held=null; WO.sinceEnc=0; const R=wReg(WO.x,WO.y); S.huntG=R.k; save();
@@ -2662,7 +2699,7 @@ function wDraw(){
   ctx.setTransform(d,0,0,d,0,0);
   let camX=(WO.px+.5)*T-cw/2, camY=(WO.py+.5)*T-ch/2; camX=Math.max(0,Math.min(WM.W*T-cw,camX)); camY=Math.max(0,Math.min(WM.H*T-ch,camY));
   const x0=Math.max(0,Math.floor(camX/T)), y0=Math.max(0,Math.floor(camY/T)), x1=Math.min(WM.W-1,Math.ceil((camX+cw)/T)), y1=Math.min(WM.H-1,Math.ceil((camY+ch)/T));
-  const m=buildWorld().t;
+  const m=buildWorld().t; ctx.fillStyle='#161222'; ctx.fillRect(0,0,cw,ch);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ wTileDraw(ctx,m[y][x],x,y,x*T-camX,y*T-camY,T); }
   { const P=npcPos(), now=performance.now(); ctx.textAlign='center'; ctx.textBaseline='middle';
     for(const n of NPCS){ const p=P[n.id]; if(p.x<x0-1||p.x>x1+1||p.y<y0-1||p.y>y1+1)continue;
@@ -2678,19 +2715,23 @@ function wDraw(){
       if(n.king&&!bt&&near&&kingLocked(n))wBubble(ctx,sx+T*.5,sy-T*.3,'배지 4개를 모아 와라!',T);
       if(n.type==='trainer'&&!bt&&!kingLocked(n)){ const [dx,dy]=WDIR[n.dir]; ctx.fillStyle=n.minion||n.king?'rgba(255,80,80,.18)':'rgba(255,255,255,.18)'; for(let d=1;d<=4;d++){ if(!wWalkable(p.x+dx*d,p.y+dy*d))break; ctx.fillRect((p.x+dx*d)*T-camX+2,(p.y+dy*d)*T-camY+2,T-4,T-4); } }
       if(WO.bang&&WO.bang.id===n.id){ ctx.font=`bold ${Math.round(T*.7)}px sans-serif`; ctx.fillStyle='#E8453C'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('!',sx+T*.5,sy-T*.35); } } }
+  if(REG.dark)wDark(ctx,(WO.px+.5)*T-camX,(WO.py+.45)*T-camY,T,cw,ch);
   wRoamDraw(T,camX,camY);
   const h=$('#wHero'); if(h){ h.style.transform=`translate(${(WO.px+.5)*T-camX}px,${(WO.py+1)*T-camY}px) translate(-50%,-100%) scaleX(${WO.dir==='left'?-1:1})`; h.classList.toggle('walk',!!WO.moving); }
 }
 function wTileDraw(ctx,c,x,y,sx,sy,T){
   const R=wReg(x,y), n=((x*73+y*151)%7);
   ctx.fillStyle=R.g; ctx.fillRect(sx,sy,T+1,T+1);
+  if(REG.dark&&c==='T'){ ctx.fillStyle='#231C30'; ctx.fillRect(sx,sy,T+1,T+1); ctx.fillStyle='#342A46'; ctx.fillRect(sx+2,sy+2,T-4,T*.36); if(n<3){ ctx.fillStyle='#463A5C'; ctx.fillRect(sx+T*.2,sy+T*.55,T*.3,3); } return; }
+  if(REG.dark&&c==='='){ if(n<2){ ctx.fillStyle='rgba(255,255,255,.08)'; ctx.fillRect(sx+T*.5,sy+T*.4,4,4); } return; }
+  if('XOEL'.includes(c)){ if(c!=='O'&&c!=='X'&&!REG.dark){ ctx.fillStyle='#E8D2A2'; ctx.fillRect(sx,sy,T+1,T+1); } wSpecialTile(ctx,c,x,y,sx,sy,T); return; }
   if(c==='.'){ if(n===0){ ctx.fillStyle='rgba(0,0,0,.08)'; ctx.fillRect(sx+T*.3,sy+T*.6,3,3); } return; }
   if(c===','){ ctx.fillStyle=R.g2; ctx.fillRect(sx+1,sy+1,T-2,T-2); ctx.fillStyle='rgba(0,0,0,.18)';
     for(let i=0;i<3;i++){ const tx=sx+T*(.2+i*.3), ty=sy+T*.85; ctx.beginPath(); ctx.moveTo(tx-4,ty); ctx.lineTo(tx,ty-T*.45); ctx.lineTo(tx+4,ty); ctx.fill(); } return; }
   if(c==='='){ ctx.fillStyle='#E8D2A2'; ctx.fillRect(sx,sy,T+1,T+1); if(n<2){ ctx.fillStyle='#D8BE86'; ctx.fillRect(sx+T*.5,sy+T*.4,4,4); } return; }
   if(c==='~'||c==='b'){ ctx.fillStyle='#4FA8E8'; ctx.fillRect(sx,sy,T+1,T+1); ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(sx+4,sy+T*.5+(n%2)*6); ctx.quadraticCurveTo(sx+T*.3,sy+T*.4+(n%2)*6,sx+T*.5,sy+T*.5+(n%2)*6); ctx.quadraticCurveTo(sx+T*.7,sy+T*.6+(n%2)*6,sx+T-4,sy+T*.5+(n%2)*6); ctx.stroke();
     if(c==='b'){ ctx.fillStyle='#A6713C'; ctx.fillRect(sx,sy+T*.15,T+1,T*.7); ctx.strokeStyle='#6B4A2B'; ctx.lineWidth=2; for(let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(sx+i*T/4,sy+T*.15); ctx.lineTo(sx+i*T/4,sy+T*.85); ctx.stroke(); } } return; }
-  if(c==='T'){ const dark=R.k==='wild'||R.k==='w3'; ctx.fillStyle='#7A5230'; ctx.fillRect(sx+T*.42,sy+T*.55,T*.16,T*.4); ctx.fillStyle=dark?'#256B3A':'#2F8A3E'; ctx.beginPath(); ctx.arc(sx+T*.5,sy+T*.42,T*.36,0,7); ctx.fill(); ctx.fillStyle=dark?'#2F7A46':'#45A852'; ctx.beginPath(); ctx.arc(sx+T*.38,sy+T*.5,T*.24,0,7); ctx.arc(sx+T*.62,sy+T*.46,T*.24,0,7); ctx.fill(); ctx.fillStyle=dark?'#4FA858':'#6BC46F'; ctx.beginPath(); ctx.arc(sx+T*.46,sy+T*.3,T*.13,0,7); ctx.fill(); return; }
+  if(c==='T'){ const dark=R.k==='wild'||R.k==='w3'||R.k==='ga3'; ctx.fillStyle='#7A5230'; ctx.fillRect(sx+T*.42,sy+T*.55,T*.16,T*.4); ctx.fillStyle=dark?'#256B3A':'#2F8A3E'; ctx.beginPath(); ctx.arc(sx+T*.5,sy+T*.42,T*.36,0,7); ctx.fill(); ctx.fillStyle=dark?'#2F7A46':'#45A852'; ctx.beginPath(); ctx.arc(sx+T*.38,sy+T*.5,T*.24,0,7); ctx.arc(sx+T*.62,sy+T*.46,T*.24,0,7); ctx.fill(); ctx.fillStyle=R.snow?'#FFFFFF':dark?'#4FA858':'#6BC46F'; ctx.beginPath(); ctx.arc(sx+T*.46,sy+T*.3,T*(R.snow?.2:.13),0,7); ctx.fill(); return; }
   if(c==='R'){ ctx.fillStyle='#8E97A8'; ctx.beginPath(); ctx.ellipse(sx+T*.5,sy+T*.6,T*.36,T*.26,0,0,7); ctx.fill(); ctx.strokeStyle='#5F6878'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#C5CCD8'; ctx.fillRect(sx+T*.35,sy+T*.45,T*.18,3); return; }
   if(c==='H'||c==='h'||c==='S'||c==='D'){ const wall=R.k==='w2'?'#F4DDB6':'#F1E4CF'; ctx.fillStyle=wall; ctx.fillRect(sx,sy+T*.2,T+1,T*.8); ctx.strokeStyle='#8A5A2B'; ctx.lineWidth=2; ctx.strokeRect(sx+1,sy+T*.2,T-1,T*.8);
     if(c==='H'){ ctx.fillStyle=R.k==='w2'?'#B5442E':'#C9A15A'; ctx.beginPath(); ctx.moveTo(sx-2,sy+T*.9); ctx.lineTo(sx+T*.5,sy+T*.05); ctx.lineTo(sx+T+2,sy+T*.9); ctx.fill(); }
@@ -2700,7 +2741,7 @@ function wTileDraw(ctx,c,x,y,sx,sy,T){
   if(WGATES[c]){ const open=wGateOpen(c); if(c==='1'){ ctx.fillStyle='#4FA8E8'; ctx.fillRect(sx,sy,T+1,T+1); if(open){ ctx.fillStyle='#A6713C'; ctx.fillRect(sx,sy+T*.15,T+1,T*.7); } }
     else { ctx.fillStyle='#E8D2A2'; ctx.fillRect(sx,sy,T+1,T+1); }
     if(!open){ ctx.fillStyle='#6F7E96'; ctx.beginPath(); ctx.ellipse(sx+T*.5,sy+T*.55,T*.42,T*.34,0,0,7); ctx.fill(); ctx.strokeStyle='#3E4A60'; ctx.lineWidth=2.5; ctx.stroke(); ctx.font=`${Math.round(T*.45)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('🔒',sx+T*.5,sy+T*.52); } return; }
-  if(c==='*'){ if(!wPicked(y*WM.W+x)){ ctx.font=`${Math.round(T*.6)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('🎁',sx+T*.5,sy+T*.52); } return; }
+  if(c==='*'){ if(!wPicked(wGid(x,y))){ ctx.font=`${Math.round(T*.6)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('🎁',sx+T*.5,sy+T*.52); } return; }
 }
 document.addEventListener('keydown',e=>{ if(cur!=='world'||!WO)return; const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key]; if(k){ wKeyDir=k; e.preventDefault(); } });
 document.addEventListener('keyup',e=>{ const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key]; if(k&&wKeyDir===k)wKeyDir=null; });
@@ -2708,7 +2749,7 @@ document.addEventListener('keyup',e=>{ const k={ArrowUp:'up',ArrowDown:'down',Ar
 /* ================= 한자몬 능력치: 등급 · 레벨 · 진화 단계로 정해져요 ================= */
 const MSTAT={1:[8,6,40],2:[10,8,50],3:[13,10,62],4:[18,14,80]};
 function monStats(id){ const M=HMON[id], b=MSTAT[M.rar||1], lv=caught(id)?monLv(id):1, st=Math.max(1,monStage(id)), k=(1+.08*(lv-1))*[1,1,1.25,1.5][st];
-  return {atk:Math.round(b[0]*k),def:Math.round(b[1]*k),hp:Math.round(b[2]*k)}; }
+  const cm=cardMul(id); return {atk:Math.round(b[0]*k*cm.a),def:Math.round(b[1]*k*cm.h),hp:Math.round(b[2]*k*cm.h)}; }
 const statLine=id=>{ const s=monStats(id); return `<span class="mstat"><b>⚔️ ${s.atk}</b><b>🛡️ ${s.def}</b><b>❤️ ${s.hp}</b></span>`; };
 
 /* ================= 용사 레벨 · 트레이너 등급 ================= */
@@ -2759,7 +2800,7 @@ function questTalk(n){
 function acceptQuest(npcId){ const off=S.qoffer&&S.qoffer[npcId]; if(!off)return; off.base=qVal(off); questBook()[npcId]=off; delete S.qoffer[npcId]; save(); closeModal(); sparkle(); toast('📜 퀘스트를 받았어요!'); say('퀘스트를 받았어!'); }
 function questLog(){
   const book=questBook(), qs=Object.values(book); navOverlay();
-  openModal(`<div class="result-title">📜 퀘스트</div>${qs.length?qs.map(q=>{ const n=NPCS.find(x=>x.id===q.npc); return `<div class="qcard ${qDone(q)?'done':''}"><span class="qe">${n?n.e:'📜'}</span><div><b>${qText(q)}</b><div class="qrow"><div class="meter"><i style="width:${qProg(q)/q.n*100}%"></i></div><span>${qProg(q)} / ${q.n}</span></div><span class="small">${qDone(q)?`✅ 완료! ${n?n.n:''}에게 가서 보상을 받아요`:`맡긴 사람: ${n?n.n:''} · 보상: ${rwText(q.rw)}`}</span></div></div>`; }).join('')
+  openModal(`<div class="result-title">📜 퀘스트</div>${qs.length?qs.map(q=>{ const n=allNpcs().find(x=>x.id===q.npc); return `<div class="qcard ${qDone(q)?'done':''}"><span class="qe">${n?n.e:'📜'}</span><div><b>${qText(q)}</b><div class="qrow"><div class="meter"><i style="width:${qProg(q)/q.n*100}%"></i></div><span>${qProg(q)} / ${q.n}</span></div><span class="small">${qDone(q)?`✅ 완료! ${n?n.n:''}에게 가서 보상을 받아요`:`맡긴 사람: ${n?n.n:''} · 보상: ${rwText(q.rw)}`}</span></div></div>`; }).join('')
     :'<p class="story">받은 퀘스트가 없어요.<br>마을의 👴 촌장 할아버지, 🧔 이장, 🚣 뱃사공에게 말을 걸어 보세요!</p>'}
     <p class="small">지금까지 완료한 퀘스트 ${S.qdone||0}개</p><div class="row"><button class="btn" data-close="1">닫기</button></div>`);
 }
@@ -2789,11 +2830,17 @@ const PK_EXTRA=[
   ['p208',[95,208],'三','metal',2,'w3'],['p373',[371,372,373],'年','fire',3,'w3'],
   ['p149',[147,148,149],'一','water',3,'wild'],['p612',[610,611,612],'人','metal',3,'wild'],['p151',[151],'中','dark',4,'wild'],['p249',[249],'十','water',4,'wild'],['p384',[384],'父','wood',4,'wild'],
   /* 6급 한자의 가라르 포켓몬 (거다이맥스 가능한 친구들) */
-  ['g836',[835,836],'犬','metal',1,'w0'],['g826',[824,825,826],'心','wood',1,'w0'],['g832',[831,832],'羊','earth',1,'w0'],['g841',[840,841],'林','wood',2,'w0'],['g842',[840,842],'地','wood',2,'w0'],
-  ['g849',[848,849],'名','metal',2,'w1'],['g847',[846,847],'魚','water',1,'w1'],['g834',[833,834],'川','water',2,'w1'],['g099',[98,99],'川','water',1,'w1'],
-  ['g750',[749,750],'馬','earth',1,'w2'],['g851',[850,851],'百','fire',2,'w2'],['g869',[868,869],'生','earth',2,'w2'],['g128',[128],'牛','earth',2,'w2'],['g879',[878,879],'耳','metal',2,'w2'],['g844',[843,844],'地','earth',2,'w2'],
-  ['g839',[837,838,839],'石','fire',2,'w3'],['g823',[821,822,823],'先','metal',2,'w3'],['g858',[856,857,858],'姓','dark',3,'w3'],['g884',[884],'玉','metal',3,'w3'],['g861',[859,860,861],'千','dark',3,'w3'],['g569',[568,569],'己','dark',1,'w3'],
-  ['g892',[891,892],'己','earth',4,'wild'],['g888',[888],'天','metal',4,'wild'],['g889',[889],'石','metal',4,'wild'],['g890',[890],'千','dark',4,'wild'],['g809',[808,809],'玉','metal',4,'wild'],
+  ['g836',[835,836],'犬','metal',1,'ga0'],['g826',[824,825,826],'心','wood',1,'ga0'],['g832',[831,832],'羊','earth',1,'ga0'],['g841',[840,841],'林','wood',2,'ga0'],['g842',[840,842],'地','wood',2,'ga0'],
+  ['g849',[848,849],'名','metal',2,'ga1'],['g847',[846,847],'魚','water',1,'ga1'],['g834',[833,834],'川','water',2,'ga1'],['g099',[98,99],'川','water',1,'ga1'],
+  ['g750',[749,750],'馬','earth',1,'ga2'],['g851',[850,851],'百','fire',2,'ga2'],['g869',[868,869],'生','earth',2,'ga2'],['g128',[128],'牛','earth',2,'ga2'],['g879',[878,879],'耳','metal',2,'ga2'],['g844',[843,844],'地','earth',2,'ga2'],
+  ['g839',[837,838,839],'石','fire',2,'ga3'],['g823',[821,822,823],'先','metal',2,'ga3'],['g858',[856,857,858],'姓','dark',3,'ga3'],['g884',[884],'玉','metal',3,'ga3'],['g861',[859,860,861],'千','dark',3,'ga3'],['g569',[568,569],'己','dark',1,'ga3'],
+  ['g892',[891,892],'己','earth',4,'ga4'],['g888',[888],'天','metal',4,'ga4'],['g889',[889],'石','metal',4,'ga4'],['g890',[890],'千','dark',4,'gcave'],['g809',[808,809],'玉','metal',4,'ga4'],
+  /* 준5급 한자의 가라르 포켓몬 · 동굴 포켓몬 · 동굴의 전설 */
+  ['g820',[819,820],'食','earth',1,'ga0'],['g828',[827,828],'夕','dark',1,'ga0'],['g830',[829,830],'衣','wood',1,'ga0'],['g845',[845],'少','water',1,'ga1'],['g871',[871],'寸','metal',1,'ga1'],
+  ['g853',[852,853],'工','earth',2,'ga2'],['g870',[870],'同','earth',2,'ga2'],['g874',[874],'立','earth',2,'ga2'],['g865',[865],'力','earth',2,'ga2'],
+  ['g855',[854,855],'古','dark',2,'ga3'],['g876',[876],'士','metal',2,'ga3'],['g877',[877],'不','dark',2,'ga3'],['g873',[872,873],'世','water',2,'ga4'],['g875',[875],'方','water',2,'ga4'],['g898',[898],'王','wood',4,'ga4'],
+  ['g784',[782,783,784],'先','metal',3,'gcave'],['g530',[529,530],'地','earth',1,'gcave'],
+  ['h041',[41,42,169],'下','dark',1,'hcave'],['h050',[50,51],'土','earth',1,'hcave'],['h302',[302],'目','dark',2,'hcave'],['h483',[483],'年','metal',4,'hcave'],
 ];
 const PK_TYPE={normal:'노말',fire:'불꽃',water:'물',grass:'풀',electric:'전기',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
 const pkAllIds=()=>[...new Set([...Object.values(PK).flat(),...PK_EXTRA.flatMap(x=>x[1])])];
@@ -2852,7 +2899,7 @@ async function pkEnable(btn){
 function pkDisable(){ S.pk=false; save(); toast('한자몬 모드로 돌아갔어요'); setTimeout(()=>location.reload(),700); }
 function pkPanel(){
   return `<div class="panel"><h3 style="margin-top:0">🎮 우리 집 포켓몬 모드 ${pkOn()?'(켜짐)':''}</h3>
-    <p class="small">이 기기에서만 켜져요. 켜면 한자몬 대신 속성이 같은 <b>포켓몬 100종</b>(이름·공식 그림·게임 도감 설명)이 나오고, 한자·속성·진화·능력치는 그대로예요.
+    <p class="small">이 기기에서만 켜져요. 켜면 한자몬 대신 속성이 같은 <b>포켓몬 140여 종</b>(이름·공식 그림·게임 도감 설명)이 나오고, 한자·속성·진화·능력치는 그대로예요.
     그림과 이름은 공개 포켓몬 데이터베이스(PokeAPI)에서 불러와서 인터넷이 필요해요. 포켓몬은 닌텐도·게임프리크의 캐릭터라 우리 집에서만 즐겨 주세요.</p>
     <div class="row" style="justify-content:flex-start">${pkOn()?'<button class="btn" id="pkOff">한자몬으로 돌아가기</button>':'<button class="btn grape" id="pkOn">포켓몬 모드 켜기</button>'}</div></div>`;
 }
@@ -2864,7 +2911,7 @@ const GMAX={3:10195,6:10196,9:10197,12:10198,25:10199,52:10200,68:10201,94:10202
 const DCANDY_NEED=3;
 function gmaxPid(id){ const a=PK[id]||[]; for(let i=a.length-1;i>=0;i--)if(GMAX[a[i]])return GMAX[a[i]]; return null; }
 const canDmax=id=>pkOn()&&!!PK[id]&&caught(id)&&monStage(id)>=maxStage(id);
-const hasDmax=id=>!!(S.dex&&S.dex[id]&&S.dex[id].dmax);
+const hasDmax=id=>!!(S.dex&&S.dex[id]&&(S.dex[id].dmax||cardVmax(id)));
 const dmaxWord=id=>gmaxPid(id)?'거다이맥스':'다이맥스';
 function dmaxSVG(id,sil){ const pid=gmaxPid(id)||pkId(id,maxStage(id));
   return `<svg class="mon-svg pk dmaxsvg ${sil?'pksil':''}" viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="40" ry="6" fill="rgba(160,20,60,.35)"/><image href="${pkImg(pid)}" x="2" y="0" width="116" height="116" preserveAspectRatio="xMidYMid meet"/></svg>`; }
@@ -2888,7 +2935,7 @@ function unlockDmax(id){
 function doDmax(){
   if(!B||B.over||B.dmaxUsed||!B.lead||!hasDmax(B.lead))return;
   B.dmaxUsed=true; B.dmaxTurns=3; const pe=$('#bPartner'), w=dmaxWord(B.lead);
-  pe.innerHTML=dmaxSVG(B.lead); pe.classList.add('dmaxed');
+  pe.innerHTML=dmaxSVG(B.lead); pe.classList.add('dmaxed'); { const c=cardEq(B.lead); if(c&&c.t>=4){ const im=document.createElement('img'); im.className='cardflash'; im.src=cardImg(c.k); $('#bField').appendChild(im); setTimeout(()=>im.remove(),1700); } }
   flash('radial-gradient(circle,rgba(255,60,110,.0) 20%,rgba(160,10,50,.85))',1,1100); shake(16,600); boom(.9,70,1); growl(1.1,.45); vib([60,40,90]);
   floatAt(`🌀 ${w}!`,'info big2','30%','14%'); say(w+'!'); drawBattle();
 }
@@ -2926,7 +2973,7 @@ function pickLead(id){
   if(!B)return; B.choosing=false; B.paused=false; B.t=performance.now(); closeModal(true);
   const pe=$('#bPartner');
   if(id&&id!=='none'&&caught(id)){ B.lead=id; B.solo=false; pe.innerHTML=monArt(id); pe.animate([{transform:'translateY(-60px) scale(.2)',opacity:0},{transform:'translateY(6px) scale(1.15)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:520,easing:'ease-out'});
-    sfx('open',{vol:.6}); sparkle(); say(`${monName(id)}, 너로 정했다!`); }
+    sfx('open',{vol:.6}); sparkle(); say(`${monName(id)}, 너로 정했다!`); { const c=cardEq(id); if(c){ const im=document.createElement('img'); im.className='cardflash sm'; im.src=cardImg(c.k); $('#bField').appendChild(im); setTimeout(()=>im.remove(),1500); } } }
   else { B.lead=null; B.solo=true; pe.innerHTML=''; }
   setTimeout(()=>{ if(B&&!B.over)nextBQ(); },id&&id!=='none'?1100:300);
 }
@@ -2939,7 +2986,7 @@ function wBubble(ctx,x,y,txt,T){
   ctx.beginPath(); ctx.moveTo(x-5,y-1); ctx.lineTo(x,y+7); ctx.lineTo(x+5,y-1); ctx.fill();
   ctx.fillStyle='#1D2A48'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,x,y-h/2+1);
 }
-const kingLocked=n=>n.needBadges&&Object.keys(badges()).length<n.needBadges;
+const kingLocked=n=>n.needBadges&&regBadges(n.reg||'home')<n.needBadges;
 /* 하수인 순찰: 길이나 풀숲을 따라 세 칸 안에서 왔다 갔다 */
 function wNpcTick(now){
   const P=npcPos();
@@ -3009,13 +3056,13 @@ function roamCatch(r,ambush){
 function wRoamDraw(T,camX,camY){
   if(!WO.roam)return; const now=performance.now();
   for(const r of WO.roam){ let px=r.x, py=r.y; if(r.mv){ const p=Math.min(1,(now-r.mv.t0)/r.mv.dur); px=r.mv.x0+(r.x-r.mv.x0)*p; py=r.mv.y0+(r.y-r.mv.y0)*p; }
-    r.el.style.width=Math.round(T*1.05)+'px';
+    r.el.style.width=Math.round(T*1.05)+'px'; if(REG.dark)r.el.style.opacity=Math.abs(px-WO.px)+Math.abs(py-WO.py)<=3.8?1:0;
     r.el.style.transform=`translate(${(px+.5)*T-camX}px,${(py+1)*T-camY}px) translate(-50%,-92%) scaleX(${r.dirx>0?-1:1})`; }
 }
 /* 이긴 트레이너·하수인은 굽실굽실, 다가가면 "형님!" */
 function kowtow(n){
   const D=npcDay(), key='kt_'+n.id, give=!D.ids.includes(key); navOverlay();
-  const line=n.king?'챔피언 형님! 이 성은 이제 형님 겁니다요!':pick(['아이고 형님! 저번엔 제가 몰라뵀습니다요!','형님! 형님! 충성입니다요!','형님 오셨습니까요! 길을 비켜 드리겠습니다요!','형님 앞에서는 꼼짝 못 합니다요!']);
+  const line=n.king?(n.reg?'역시 새 챔피언이야! 언제든 또 승부하자!':'챔피언 형님! 이 성은 이제 형님 겁니다요!'):pick(['아이고 형님! 저번엔 제가 몰라뵀습니다요!','형님! 형님! 충성입니다요!','형님 오셨습니까요! 길을 비켜 드리겠습니다요!','형님 앞에서는 꼼짝 못 합니다요!']);
   let gift='';
   if(give){ D.ids.push(key); if(Math.random()<.5){ adv().items.ball=(adv().items.ball||0)+1; gift='🔵 한자볼 1개'; } else { addStars(2); gift='⭐ 2개'; } save(); sfx('coins',{vol:.6}); sparkle(); }
   openModal(`<div class="result-big kow">${n.e}</div><div class="result-title">${n.n}</div><p class="story">"${line}"${gift?`<br>🙇 형님께 바치는 선물: <b>${gift}</b>`:'<br><span class="small">오늘 선물은 벌써 드렸습니다요!</span>'}</p>
@@ -3023,10 +3070,234 @@ function kowtow(n){
   say('형님! 형님!'); if(gift)setTimeout(()=>say('형님께 바치는 선물입니다요!'),1300);
 }
 function kingGate(n){
-  navOverlay(); const have=Object.keys(badges()).length;
-  openModal(`<div class="result-big">${n.e}</div><div class="result-title">${n.n}</div><p class="story">"크하하! 배지 ${n.needBadges}개를 모아 오면 상대해 주마!"<br>지금 배지: ${have} / ${n.needBadges} ${Object.values(GYMS).map(G=>G.badge).join(' ')}</p>
+  navOverlay(); const have=regBadges(n.reg||'home');
+  openModal(`<div class="result-big">${n.e}</div><div class="result-title">${n.n}</div><p class="story">"${n.gate||`크하하! 배지 ${n.needBadges}개를 모아 오면 상대해 주마!`}"<br>지금 배지: ${have} / ${n.needBadges} ${Object.values(GYMS).filter(G=>(G.reg||'home')===(n.reg||'home')).map(G=>G.badge).join(' ')}</p>
     <div class="row"><button class="btn" data-close="1">배지를 모으러 간다!</button></div>`);
-  say('배지 네 개를 모아 오면 상대해 주마!');
+  say(n.gate||'배지 네 개를 모아 오면 상대해 주마!');
+}
+
+/* ================= 지방 · 동굴: 지도를 통째로 갈아 끼워요 =================
+   한자 왕국(처음 지도) ↔ 가라르 지방(6급부터, 포켓몬 모드)을 기차역 🚉 · 택시 🚕 로 오가요.
+   동굴은 어두워서 용사 둘레만 보여요. 맨 안쪽에 전설의 포켓몬이 기다려요. */
+const WWALK='.,=bSD*GXOEL';
+const lvIdx=id=>LEVELS.findIndex(L=>L.id===id);
+const galarOpen=()=>pkOn()&&(!!S.galar||lvIdx(S.level)>=lvIdx('6'));
+const regBadges=rid=>Object.keys(GYMS).filter(k=>(GYMS[k].reg||'home')===rid&&badges()[k]).length;
+const trOk=T=>!T.reg||pkOn();
+const gymList=()=>Object.entries(GYMS).filter(([k,G])=>trOk(G));
+const REGIONS={home:{id:'home',name:'한자 왕국',e:'🏰',off:0,WM,WREG,WGATES,WSTART,NPCS,GYM_DOORS,build:buildHome,cave:'hcave'}};
+let REG=REGIONS.home;
+const G52=()=>lvIdx(S.level)>=lvIdx('5-2')&&S.level!=='8'&&S.level!=='7-2';
+Object.assign(GYMS,{
+  gg1:{reg:'galar',n:'풀 관장 아킬',e:'👨‍🌾',w:0,party:['g841','g842','g826'],badge:'🌿',bn:'풀 배지',reward:30,cs:()=>[...KJ6].slice(0,10),lines:['터프 체육관에 어서 와! 풀처럼 쑥쑥 자란 한자 실력을 보여 줘.'],win:'대단해! 풀 배지를 줄게.'},
+  gg2:{reg:'galar',n:'물 관장 야청',e:'🏊‍♀️',w:1,party:['g847','g099','g834'],badge:'🌊',bn:'물 배지',reward:34,cs:()=>[...KJ6].slice(10),lines:['바우 체육관의 파도를 넘을 수 있을까? 승부야!'],win:'멋진 파도였어! 물 배지를 받아.'},
+  gg3:{reg:'galar',n:'불 관장 순무',e:'👨‍🚒',w:2,party:['p038','p059','g851'],badge:'🔥',bn:'불꽃 배지',reward:38,cs:()=>G52()?[...KJ52].slice(0,15):[...KJ6],lines:['엔진 체육관이다! 뜨거운 불꽃 승부를 하자!'],win:'활활 타오르는 승부였다! 불꽃 배지다!'},
+  gg4:{reg:'galar',n:'드래곤 관장 금랑',e:'🧑‍🎤',w:3,party:['g884','g844','madi'],badge:'🐉',bn:'드래곤 배지',reward:44,cs:()=>G52()?[...KJ52].slice(15):[...KJ6],lines:['너클 체육관의 금랑이다! 챔피언의 라이벌인 나를 넘어 봐!'],win:'졌다! 드래곤 배지는 네 거야. 사진 한 장 찍자!'},
+});
+REGIONS.galar={id:'galar',name:'가라르 지방',e:'🚂',off:20000,seed:20270301,WM:{W:40,H:50},cave:'gcave',
+  WREG:[
+    {k:'ga0',name:'브래시 마을',x:1,y:38,w:38,h:11,g:'#A8DC84',g2:'#7CC25E',trees:.06,rocks:.02,tall:.17,lv:0},
+    {k:'ga1',name:'와일드에리어',x:1,y:26,w:38,h:11,g:'#B9E2A0',g2:'#86C873',trees:.07,rocks:.04,tall:.24,lv:1,op:()=>badges().gg1,hint:'풀 배지가 있으면 열려요'},
+    {k:'ga2',name:'엔진 시티',x:1,y:14,w:38,h:11,g:'#E6D9C4',g2:'#C9B48E',trees:.03,rocks:.02,tall:.11,lv:2,op:()=>badges().gg2,hint:'물 배지가 있으면 열려요'},
+    {k:'ga3',name:'너클 황야',x:1,y:2,w:24,h:11,g:'#D9C59A',g2:'#B89F6A',trees:.04,rocks:.07,tall:.14,lv:3,op:()=>badges().gg3,hint:'불꽃 배지가 있으면 열려요'},
+    {k:'ga4',name:'왕관의 설원',x:26,y:2,w:13,h:11,g:'#EEF4FB',g2:'#C9DCEE',trees:.07,rocks:.05,tall:.22,lv:3,snow:true,op:()=>badges().gg4,hint:'드래곤 배지가 있으면 열려요'},
+  ],
+  WGATES:{'5':{need:()=>badges().gg1,hint:'풀 배지가 있으면 와일드에리어가 열려요'},'6':{need:()=>badges().gg2,hint:'물 배지가 있으면 엔진 시티가 열려요'},'7':{need:()=>badges().gg3,hint:'불꽃 배지가 있으면 너클 황야가 열려요'},'8':{need:()=>badges().gg4,hint:'드래곤 배지가 있으면 왕관의 설원이 열려요'}},
+  WSTART:{x:20,y:46},
+  water:[[5,28,11,6]],
+  roads:[[[20,46],[10,46]],[[20,46],[30,46]],[[20,46],[20,26]],[[20,41],[14,41]],[[20,31],[30,31]],[[20,25],[20,19]],[[20,19],[9,19]],[[20,19],[31,19]],[[12,19],[12,7]],[[12,7],[5,7]],[[12,7],[32,7]],[[18,7],[18,5]],[[5,7],[5,10]],[[5,10],[3,10]],[[32,7],[32,4]],[[32,7],[35,10],true]],
+  bld:[[10,45,'S'],[30,45,'D'],[14,40,'G'],[30,30,'G'],[9,18,'G'],[5,6,'G']],
+  homes:[[5,41],[33,41],[25,42],[15,16],[24,16],[28,22],[6,22],[16,22],[26,17],[35,17]],
+  blocks:[[16,2,20,3,'C']],
+  tiles:[[20,37,'5'],[20,25,'6'],[12,13,'7'],[25,7,'8'],[20,47,'X'],[2,10,'O']],
+  gifts:[[3,47],[36,39],[3,35],[35,27],[36,34],[3,15],[36,23],[2,3],[22,11],[37,3],[28,11],[23,3],[19,32],[13,20]],
+  GYM_DOORS:{'14,40':'gg1','30,30':'gg2','9,18':'gg3','5,6':'gg4'},
+  NPCS:[
+    {id:'ga_hop',type:'trainer',reg:'galar',n:'라이벌 호브',e:'🧑',x:24,y:44,dir:'left',w:0,party:['g832','g836'],reward:10,lines:['챔피언의 동생 호브다! 나랑 승부하자!'],win:'우와, 너 진짜 세다! 형한테 말해 줘야지!'},
+    {id:'ga_t0',type:'trainer',reg:'galar',n:'반바지 꼬마 준',e:'👦',x:8,y:42,dir:'right',w:0,party:['g826','g841'],reward:9,lines:['가라르에 처음 왔어? 그럼 승부부터!'],win:'졌다! 가라르에 온 걸 환영해!'},
+    {id:'rest_g',type:'rest',n:'포켓몬센터 간호사',e:'👩‍⚕️',x:17,y:44,dir:'right',lines:['어서 오세요! 하루에 하나씩 물약을 드려요.']},
+    {id:'q_sonia',type:'quest',n:'소니아 박사',e:'👩‍🔬',x:27,y:47,dir:'up',lines:['가라르의 전설을 조사하고 있어. 도와줄래?']},
+    {id:'ga_t1',type:'trainer',reg:'galar',n:'낚시꾼 민호',e:'🎣',x:17,y:30,dir:'right',w:1,party:['g847','g099'],reward:11,lines:['큰 호수에서 낚은 포켓몬을 보여 주지!'],win:'허허, 월척을 놓쳤구먼!'},
+    {id:'ga_t2',type:'trainer',reg:'galar',n:'캠핑 소녀 유리',e:'👧',x:27,y:34,dir:'left',w:1,party:['g834','g849'],reward:12,lines:['카레 먹기 전에 승부 한 판 어때?'],win:'졌다! 대신 카레 같이 먹자!'},
+    {id:'ga_m1',type:'trainer',reg:'galar',minion:true,patrol:'h',n:'에일단 응원꾼',e:'📣',x:24,y:28,dir:'left',w:1,party:['g569','g750'],reward:11,lines:['에일! 에일! 여기는 못 지나간다!'],win:'에일… 형님! 응원하겠습니다요!'},
+    {id:'ga_mary',type:'trainer',reg:'galar',n:'라이벌 마리',e:'👩',x:24,y:21,dir:'left',w:2,party:['g877','g861'],reward:14,lines:['모르페코와 내가 상대해 줄게.'],win:'…졌어. 너, 꽤 하네.'},
+    {id:'ga_bede',type:'trainer',reg:'galar',n:'라이벌 비트',e:'🧑‍🦱',x:28,y:18,dir:'left',w:2,party:['g858','g869'],reward:14,lines:['위원장님께 추천받은 내가 질 리 없지!'],win:'말도 안 돼… 내가 지다니!'},
+    {id:'ga_m2',type:'trainer',reg:'galar',minion:true,patrol:'h',n:'에일단 나팔수',e:'🎺',x:15,y:21,dir:'right',w:2,party:['g569','g861'],reward:13,lines:['뿌뿌! 엔진 시티는 에일단 구역이다!'],win:'뿌… 형님! 길을 비켜 드리겠습니다요!'},
+    {id:'ga_m3',type:'trainer',reg:'galar',minion:true,patrol:'h',n:'매크로코스모스 직원',e:'🕴️',x:8,y:9,dir:'right',w:3,party:['g823','g879'],reward:15,lines:['이 앞은 관계자만 들어갈 수 있습니다!'],win:'죄, 죄송합니다 형님! 들어가시지요!'},
+    {id:'ga_rose',type:'trainer',reg:'galar',n:'로즈 위원장',e:'🤵',x:15,y:9,dir:'up',w:3,party:['g879','g823','g884'],reward:18,lines:['가라르의 미래를 위해, 자네의 힘을 시험하겠네.'],win:'훌륭하군. 가라르의 미래는 밝아.'},
+    {id:'ga_king',type:'trainer',reg:'galar',king:true,needBadges:4,n:'챔피언 단델',e:'🧢',x:18,y:4,dir:'down',w:3,party:['p887','g839','haedol'],reward:80,gate:'배지 네 개를 모아 오면 챔피언 타임이다!',lines:['챔피언 타임이다! 무적의 단델이 상대해 주지!'],win:'최고의 승부였어! 새 챔피언의 탄생이다!'},
+    {id:'ga_peony',type:'trainer',reg:'galar',n:'전설 탐험가 피오니',e:'🧔',x:30,y:6,dir:'right',w:3,party:['g809','g873'],reward:20,lines:['전설 탐험대 대장 피오니다! 승부다, 대원!'],win:'하하하! 굉장한 대원이 들어왔군!'},
+  ]};
+REGIONS.hcave={id:'hcave',name:'별빛 동굴',e:'🕳️',off:40000,seed:483,parent:'home',dark:true,legend:'h483',WM:{W:26,H:20},
+  WREG:[{k:'hcave',name:'별빛 동굴',x:1,y:1,w:24,h:18,g:'#5A5270',g2:'#4A4360',trees:0,rocks:.4,tall:0,lv:2,dk:true}],
+  WGATES:{},WSTART:{x:3,y:17},NPCS:[],GYM_DOORS:{},
+  roads:[[[3,17],[10,17]],[[10,17],[10,11]],[[10,11],[4,11]],[[4,11],[4,5]],[[4,5],[14,5]],[[14,5],[14,13]],[[14,13],[21,13]],[[21,13],[21,3]],[[10,14],[7,14]],[[14,9],[18,9]],[[4,5],[4,2]],[[21,8],[23,8]]],
+  tiles:[[2,17,'E'],[21,2,'L']],gifts:[[7,14],[18,9],[4,2],[23,8]]};
+REGIONS.gcave={id:'gcave',name:'에너지 플랜트 지하',e:'🕳️',off:60000,seed:890,parent:'galar',dark:true,legend:'g890',WM:{W:30,H:22},
+  WREG:[{k:'gcave',name:'에너지 플랜트 지하',x:1,y:1,w:28,h:20,g:'#5E4860',g2:'#4C3A50',trees:0,rocks:.42,tall:0,lv:3,dk:true}],
+  WGATES:{},WSTART:{x:3,y:19},NPCS:[],GYM_DOORS:{},
+  roads:[[[3,19],[3,14]],[[3,14],[9,14]],[[9,14],[9,19]],[[9,19],[16,19]],[[16,19],[16,10]],[[16,10],[6,10]],[[6,10],[6,4]],[[6,4],[13,4]],[[13,4],[13,7]],[[13,7],[22,7]],[[22,7],[22,16]],[[22,16],[27,16]],[[27,16],[27,3]],[[27,3],[19,3]],[[3,14],[3,11]],[[16,14],[19,14]],[[6,4],[3,4]],[[22,11],[25,11]],[[9,17],[12,17]]],
+  tiles:[[2,19,'E'],[18,3,'L']],gifts:[[3,11],[19,14],[3,4],[25,11],[12,17]]};
+Object.values(REGIONS).forEach(R=>R.NPCS.forEach(n=>{ if(n.type==='trainer')TRAINERS[n.id]=n; }));
+Object.entries(GYMS).forEach(([k,G])=>TRAINERS[k]=G);
+const allNpcs=()=>Object.values(REGIONS).flatMap(R=>R.NPCS);
+function zoneOf(k){ for(const R of Object.values(REGIONS)){ const Z=R.WREG.find(z=>z.k===k); if(Z)return Object.assign({rn:R.id==='home'?'탐험 지도':R.parent?REGIONS[R.parent].name:R.name},Z); } return null; }
+const regOpen=rid=>rid==='home'||(rid==='galar'?galarOpen():rid==='gcave'?galarOpen():pkOn());
+const curRegId=()=>{ const r=(S.world&&S.world.reg)||'home'; return REGIONS[r]&&regOpen(r)?r:'home'; };
+const wGid=(x,y)=>(REG.off||0)+y*WM.W+x;
+function setRegion(rid){
+  if(!REGIONS[rid])rid='home'; if(REG.id===rid)return;
+  REG.map=WMAP; REG.npos=NPC_POS; REG=REGIONS[rid];
+  WM=REG.WM; WREG=REG.WREG; WGATES=REG.WGATES; WSTART=REG.WSTART; NPCS=REG.NPCS; GYM_DOORS=REG.GYM_DOORS;
+  WMAP=REG.map||null; NPC_POS=REG.npos||null;
+}
+function buildWorld(){ if(WMAP)return WMAP; return WMAP=REG.build?REG.build():genMap(REG); }
+/* 지방 지도 만들기: 땅 → 물 → 길 → 나무·바위·풀숲 → 건물 → 문·역·동굴 → 선물 → 못 가는 칸 메우기 */
+function genMap(R){
+  const r=rng(R.seed), W=R.WM.W, H=R.WM.H, t=Array.from({length:H},()=>Array(W).fill('T')), path=new Set(), key=(x,y)=>x+','+y;
+  R.WREG.forEach(Z=>{ for(let y=Z.y;y<Z.y+Z.h;y++)for(let x=Z.x;x<Z.x+Z.w;x++)t[y][x]='.'; });
+  (R.water||[]).forEach(([x0,y0,w,h])=>{ for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)t[y][x]='~'; });
+  const carve=(a,b,yFirst)=>{ let [x,y]=a; const [bx,by]=b;
+    const goX=()=>{ while(x!==bx){ path.add(key(x,y)); x+=Math.sign(bx-x); } }, goY=()=>{ while(y!==by){ path.add(key(x,y)); y+=Math.sign(by-y); } };
+    if(yFirst){goY();goX();} else {goX();goY();} path.add(key(x,y)); };
+  R.roads.forEach(([a,b,yf])=>carve(a,b,yf));
+  path.forEach(k=>{ const [x,y]=k.split(',').map(Number); t[y][x]=t[y][x]==='~'?'b':'='; });
+  const nearPath=(x,y)=>{ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(path.has(key(x+dx,y+dy)))return true; return false; };
+  R.WREG.forEach(Z=>{ for(let y=Z.y;y<Z.y+Z.h;y++)for(let x=Z.x;x<Z.x+Z.w;x++){ if(t[y][x]!=='.')continue; const v=r();
+    if(nearPath(x,y)){ if(v<Z.tall*.7)t[y][x]=','; continue; }
+    if(v<Z.trees)t[y][x]='T'; else if(v<Z.trees+Z.rocks)t[y][x]='R'; else if(v<Z.trees+Z.rocks+Z.tall)t[y][x]=','; } });
+  const house=(x,y)=>{ [x-1,x,x+1].forEach(xx=>{ if(t[y-1]&&t[y-1][xx]!==undefined)t[y-1][xx]='H'; }); };
+  (R.bld||[]).forEach(([x,y,c])=>{ house(x,y); t[y][x]=c; });
+  (R.homes||[]).forEach(([x,y])=>{ if([[x,y],[x-1,y-1],[x,y-1],[x+1,y-1]].every(([a,b])=>!path.has(key(a,b))&&'.,TR'.includes(t[b][a]))){ house(x,y); t[y][x]='h'; } });
+  (R.blocks||[]).forEach(([x0,y0,x1,y1,c])=>{ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(!path.has(key(x,y)))t[y][x]=c; });
+  (R.tiles||[]).forEach(([x,y,c])=>t[y][x]=c);
+  (R.gifts||[]).forEach(([x,y])=>{ if('.,=R'.includes(t[y][x]))t[y][x]='*'; });
+  { const seen=new Set(), q=[[R.WSTART.x,R.WSTART.y]], ok=c=>WWALK.includes(c)||!!R.WGATES[c];
+    while(q.length){ const [x,y]=q.pop(), k=key(x,y); if(seen.has(k)||!t[y]||t[y][x]===undefined||!ok(t[y][x]))continue; seen.add(k); q.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]); }
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(ok(t[y][x])&&!R.WGATES[t[y][x]]&&!seen.has(key(x,y)))t[y][x]='T'; }
+  return {t,path};
+}
+/* 지방 옮기기: 떠나는 지방의 자리를 적어 두고, 새 지방에서는 적어 둔 자리(없으면 역 앞)에서 시작 */
+function travel(rid,xy){
+  const Wd=S.world; if(!Wd)return; Wd.pos=Wd.pos||{}; Wd.pos[REG.id]={x:Wd.x,y:Wd.y};
+  setRegion(rid); const p=xy||Wd.pos[rid]||WSTART; Wd.reg=rid; Wd.x=p.x; Wd.y=p.y; Wd.dir='down'; if(rid==='galar')S.galar=true; save();
+}
+function regionGo(rid,xy,fx){
+  const R=REGIONS[rid]; if(!R||!regOpen(rid))return; if(WO){ WO.lock=true; WO.held=null; }
+  const cave=fx==='cave', el=document.createElement('div'); el.className='regfx '+(cave?'cave':'train');
+  el.innerHTML=cave?`<b>${R.dark?'🔦':'☀️'}</b><span>${R.name}</span>`:`<i>${R.e}💨</i><span>${R.name}${josaRo(R.name)} 출발!</span>`; document.body.appendChild(el);
+  sfx(cave?'step2':'shing2',{vol:.6}); say(cave?(R.dark?'어두운 동굴이다! 조심해!':'밖으로 나왔다!'):`${R.name}${josaRo(R.name)} 출발!`);
+  setTimeout(()=>{ if($('#modal')&&!$('#modal').hidden){ closeModal(true); navCloseOverlay(); } travel(rid,xy);
+    if(cur==='world'){ if(cleanup){ cleanup(); cleanup=null; } renderWorld(); } else go('world'); },cave?450:1000);
+  setTimeout(()=>el.remove(),cave?1300:2100);
+}
+function travelMenu(){
+  if(!S.world)return; navOverlay(); if(WO){ WO.lock=true; WO.held=null; }
+  const here=REG.parent||REG.id, card=(rid,sub,open,hint)=>{ const R=REGIONS[rid], now=here===rid;
+    return `<button class="regc ${now?'now':''} ${open?'':'lock'}" ${open&&!now?`data-travel="${rid}"`:'disabled'}><span class="re">${R.e}</span><b>${R.name}</b><small>${now?'📍 지금 여기':open?sub:'🔒 '+hint}</small></button>`; };
+  openModal(`<div class="result-title">🚉 어디로 갈까?</div><p class="small">기차역 🚉 이나 지도 위의 🚕 단추로 지방을 오갈 수 있어요</p>
+    <div class="regrid">${card('home','8급 · 7급 한자의 포켓몬 · 체육관 4곳 · 별빛 동굴',true)}${card('galar',`6급 · 준5급 한자의 가라르 포켓몬 · 체육관 4곳 · 챔피언 단델 · 배지 ${regBadges('galar')}/4`,galarOpen(),pkOn()?'6급 공부를 시작하면 열려요':'포켓몬 모드에서 열려요')}</div>
+    <div class="row"><button class="btn" data-close="1">닫기</button></div>`);
+  say('어디로 갈까?');
+}
+function caveEnter(){
+  const cid=REG.cave; if(!cid)return;
+  if(!regOpen(cid)){ wSay('🪨 동굴 입구가 바위로 막혀 있어요 (포켓몬 모드에서 열려요)'); return; }
+  regionGo(cid,REGIONS[cid].WSTART,'cave');
+}
+/* 동굴 맨 안쪽: 전설의 포켓몬. 잡은 뒤에는 하루 한 번 다이맥스 사탕을 줘요 */
+function legendTile(){
+  const id=REG.legend; if(!id||!HMON[id])return; WO.lock=true; WO.held=null; navOverlay();
+  if(caught(id)){ const D=npcDay(), k='lg_'+id, give=!D.ids.includes(k); if(give){ D.ids.push(k); adv().items.dcandy=(adv().items.dcandy||0)+1; save(); sfx('coins',{vol:.7}); sparkle(); }
+    openModal(`<div class="result-title">전설의 제단</div><div class="hmbig">${monArt(id)}</div><p class="story">${esc(monName(id))}의 기운이 남아 있어요.${give?'<br>🍬 다이맥스 사탕 1개를 얻었어요!':'<br><span class="small">오늘 사탕은 벌써 받았어요. 내일 또 와요!</span>'}</p><div class="row"><button class="btn" data-close="1">닫기</button></div>`); return; }
+  openModal(`<div class="result-title">⚡ 전설의 포켓몬!</div><div class="raidden"><div class="rd-art">${dmaxSVG(id,true)}</div></div>
+    <p class="story">동굴 맨 안쪽에서 거대한 그림자가 눈을 떴어요…!<br><span class="small">체력이 아주 많아요. 이기면 잡을 기회가 와요. 울트라볼·마스터볼을 챙겼나요?</span></p>
+    <div class="row"><button class="btn seal" data-legend="${id}">⚔️ 도전!</button><button class="btn" data-close="1">물러나기</button></div>`);
+  say('전설의 포켓몬이다!'); growl(1,.4); vib([40,60,40]);
+}
+/* 다른 지방·동굴의 땅도 사냥터에 넣기 (전설은 제단에서만) */
+function regionGrounds(g){
+  if(!pkOn())return;
+  Object.values(REGIONS).forEach(R=>{ if(R.id==='home')return; R.WREG.forEach(Z=>{
+    const mons=HMON_ORDER.filter(id=>HMON[id].zone===Z.k&&id!==R.legend); if(!mons.length)return;
+    const open=regOpen(R.id)&&(!Z.op||!!Z.op());
+    g.push({k:Z.k,name:(R.parent?'':'가라르 · ')+Z.name,bg:[Z.g,Z.g2],open,mons,w:Z.lv||0,hint:open?'':(regOpen(R.id)?Z.hint:'가라르 지방에 가면 열려요')}); }); });
+}
+/* 어둠: 용사 둘레만 밝게 */
+function wDark(ctx,hx,hy,T,cw,ch){
+  const g=ctx.createRadialGradient(hx,hy,T*1.4,hx,hy,T*4.1); g.addColorStop(0,'rgba(8,6,20,0)'); g.addColorStop(.55,'rgba(8,6,20,.6)'); g.addColorStop(1,'rgba(8,6,20,.985)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,cw,ch);
+}
+function wSpecialTile(ctx,c,x,y,sx,sy,T){
+  const em=(e,k)=>{ ctx.font=`${Math.round(T*(k||.7))}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(e,sx+T*.5,sy+T*.52); };
+  if(c==='X'){ ctx.fillStyle='#C9CED8'; ctx.fillRect(sx,sy,T+1,T+1); ctx.fillStyle='#7B8496'; ctx.fillRect(sx,sy+T*.8,T+1,T*.2); ctx.fillStyle='#F2C230'; ctx.fillRect(sx,sy+T*.72,T+1,T*.08); em('🚉',.72); return; }
+  if(c==='O'){ ctx.fillStyle='#7C8494'; ctx.beginPath(); ctx.ellipse(sx+T*.5,sy+T*.55,T*.5,T*.48,0,0,7); ctx.fill(); ctx.fillStyle='#14101E'; ctx.beginPath(); ctx.ellipse(sx+T*.5,sy+T*.66,T*.32,T*.36,0,0,7); ctx.fill(); ctx.fillStyle='rgba(255,255,255,.75)'; ctx.fillRect(sx+T*.4,sy+T*.56,3,3); ctx.fillRect(sx+T*.56,sy+T*.56,3,3); return; }
+  if(c==='E'){ const gr=ctx.createRadialGradient(sx+T*.5,sy+T*.5,2,sx+T*.5,sy+T*.5,T*.9); gr.addColorStop(0,'rgba(255,240,170,.95)'); gr.addColorStop(1,'rgba(255,240,170,0)'); ctx.fillStyle=gr; ctx.fillRect(sx-T*.4,sy-T*.4,T*1.8,T*1.8); em('🪜',.66); return; }
+  if(c==='L'){ const got=REG.legend&&caught(REG.legend), p=.6+.4*Math.sin(performance.now()/260), gr=ctx.createRadialGradient(sx+T*.5,sy+T*.5,2,sx+T*.5,sy+T*.5,T*1.5);
+    gr.addColorStop(0,got?`rgba(255,220,120,${.7*p})`:`rgba(255,60,130,${.85*p})`); gr.addColorStop(1,'rgba(255,60,130,0)'); ctx.fillStyle=gr; ctx.fillRect(sx-T,sy-T,T*3,T*3); em(got?'🍬':'👁️',.7); return; }
+}
+
+/* ================= 포켓몬 카드: 같은 포켓몬도 카드(버전)마다 그림과 힘이 달라요 =================
+   카드 목록은 cards.json(포켓몬 번호 → [카드 번호, HP, 기술 위력, 등급, 꼬리표])에서, 그림은 카드 데이터베이스에서 불러와요.
+   카드 팩(상점·체육관·오늘의 공부)을 뜯어 모으고, 도감에서 장착하면 공격력·체력이 올라요. VMAX 카드는 사탕 없이 다이맥스! */
+const CTIER=[null,{n:'일반',c:'#8A93A6',a:1.05,h:1.05,w:58},{n:'레어 ★',c:'#2F7BEA',a:1.12,h:1.1,w:28},{n:'V · ex ★★',c:'#C2185B',a:1.25,h:1.2,w:11},{n:'VMAX · MEGA ★★★',c:'#E0A100',a:1.4,h:1.35,w:3}];
+let CARDS=null;
+async function cardLoad(){ if(CARDS)return CARDS; try{ const r=await fetch('cards.json'); if(r.ok)CARDS=await r.json(); }catch(e){} return CARDS; }
+const cardImg=(k,big)=>{ const i=k.lastIndexOf('-'); return `https://images.pokemontcg.io/${k.slice(0,i)}/${k.slice(i+1)}${big?'_hires':''}.png`; };
+function cardsOf(id){ const C=S.cards||(S.cards={}); return C[id]||(C[id]=[]); }
+function cardPool(id){ const a=PK[id]||[], out=[]; a.forEach((pid,i)=>((CARDS||{})[pid]||[]).forEach(c=>out.push({k:c[0],p:pid,s:i+1,h:c[1],d:c[2],t:c[3],x:c[4]||''}))); return out; }
+const cardEq=id=>{ const k=S.dex&&S.dex[id]&&S.dex[id].card; return k?(S.cards&&S.cards[id]||[]).find(c=>c.k===k)||null:null; };
+function cardMul(id){ const c=cardEq(id); if(!c||!pkOn())return {a:1,h:1}; const T=CTIER[c.t]; return {a:T.a+Math.min(.1,c.d/2500),h:T.h+Math.min(.1,c.h/3400)}; }
+const cardVmax=id=>{ const c=cardEq(id); return !!(c&&c.t>=4&&pkOn()); };
+const cardName=c=>`${(S.pkNames||{})[c.p]||'포켓몬'}${c.x?' '+c.x:''}`;
+const cardHtml=(id,c,o)=>`<button class="tcg t${c.t} ${o&&o.cls||''}" data-card="${id}|${c.k}"><img src="${cardImg(c.k)}" loading="lazy" alt="${esc(cardName(c))}">${cardEq(id)&&cardEq(id).k===c.k?'<i class="tcg-on">장착 중</i>':''}${o&&o.dup?'<i class="tcg-dup">이미 있어요 ⭐+2</i>':o&&o.fresh?'<i class="tcg-new">NEW</i>':''}<span class="tcg-n">${esc(cardName(c))}</span><span class="tcg-s" style="color:${CTIER[c.t].c}">${CTIER[c.t].n}</span><span class="tcg-s">❤️ ${c.h} · ⚔️ ${c.d}</span></button>`;
+const cardSort=L=>[...L].sort((a,b)=>b.t-a.t||b.h-a.h||b.d-a.d);
+function cardPanel(id){
+  if(!pkOn()||!PK[id]||!caught(id))return ''; const own=cardSort(cardsOf(id)), e=cardEq(id), m=cardMul(id);
+  return `<div class="cardbox"><b>🃏 포켓몬 카드 ${own.length}장${e?` · 장착: ${esc(cardName(e))} (⚔️ +${Math.round((m.a-1)*100)}% · ❤️ +${Math.round((m.h-1)*100)}%)`:''}</b>
+    <span class="small">같은 포켓몬도 카드마다 그림과 힘이 달라요. 카드를 눌러 크게 보고 장착해요!</span>
+    ${own.length?`<div class="cardrow">${own.map(c=>cardHtml(id,c)).join('')}</div>`:'<span class="small">아직 이 포켓몬의 카드가 없어요. 카드 팩을 뜯어 보세요!</span>'}
+    <div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn sun dexbtn" data-album="1">🃏 카드 앨범 · 팩 ${adv().items.cpack||0}개</button></div></div>`;
+}
+function cardView(id,k){
+  const c=cardsOf(id).find(x=>x.k===k); if(!c)return; const T=CTIER[c.t], on=cardEq(id)&&cardEq(id).k===k, can=caught(id)&&monStage(id)>=c.s;
+  const a=Math.round((T.a+Math.min(.1,c.d/2500)-1)*100), h=Math.round((T.h+Math.min(.1,c.h/3400)-1)*100);
+  if($('#modal').hidden)navOverlay();
+  openModal(`<div class="result-title">${esc(cardName(c))}</div><div class="tcgbig t${c.t}"><img src="${cardImg(c.k,true)}" alt="" onerror="this.onerror=null;this.src='${cardImg(c.k)}'"></div>
+    <p class="story"><b style="color:${T.c}">${T.n}</b> · ❤️ HP ${c.h} · ⚔️ 기술 위력 ${c.d}<br>장착하면 <b>공격력 +${a}%</b> · <b>체력·방어력 +${h}%</b>${c.t>=4?'<br>🌀 장착하면 사탕 없이도 <b>다이맥스</b>를 쓸 수 있어요!':''}${can?'':`<br><span class="small">🔒 ${esc((S.pkNames||{})[c.p]||'')}${josaRo((S.pkNames||{})[c.p]||'진화')} 진화하면 장착할 수 있어요</span>`}</p>
+    <div class="row">${can?`<button class="btn ${on?'':'seal'}" data-cardeq="${id}|${on?'':k}">${on?'카드 빼기':'✨ 이 카드 장착!'}</button>`:''}<button class="btn" data-monback="${id}">도감으로</button><button class="btn" data-album="1">앨범</button><button class="btn" data-close="1">닫기</button></div>`);
+}
+function cardEquip(id,k){
+  if(!caught(id))return; if(k){ dex()[id].card=k; sfx('shing',{vol:.7}); sparkle(); say('카드 장착!'); toast('🃏 카드를 장착했어요! 능력치가 올라요'); } else { delete dex()[id].card; toast('카드를 뺐어요'); }
+  save(); openMon(id,true);
+}
+function cardAlbum(){
+  if(!pkOn())return; if($('#modal').hidden)navOverlay();
+  const C=S.cards||{}, ids=HMON_ORDER.filter(id=>C[id]&&C[id].length), n=ids.reduce((s,id)=>s+C[id].length,0), packs=adv().items.cpack||0, by=t=>ids.reduce((s,id)=>s+C[id].filter(c=>c.t===t).length,0);
+  openModal(`<div class="result-title">🃏 카드 앨범</div><p class="small">모은 카드 ${n}장 · 일반 ${by(1)} · 레어 ${by(2)} · V·ex ${by(3)} · VMAX ${by(4)}<br>카드 팩은 상점(⭐${PRICE.cpack}) · 체육관 배지 · 오늘의 공부 · 맥스 레이드에서 얻어요</p>
+    <div class="row"><button class="btn seal" data-pack="1" ${packs?'':'disabled'}>🃏 팩 뜯기 (${packs}개)</button><button class="btn" data-go="shop">🏪 상점</button><button class="btn" data-close="1">닫기</button></div>
+    ${ids.length?ids.map(id=>`<div class="albrow"><b>${esc(monName(id))}</b><div class="cardrow">${cardSort(C[id]).map(c=>cardHtml(id,c)).join('')}</div></div>`).join(''):'<p class="story">아직 카드가 없어요. 팩을 뜯어 보세요!</p>'}`);
+}
+function cardRoll(L,id){
+  const own=new Set(cardsOf(id).map(c=>c.k)), ts=[1,2,3,4].filter(t=>L.some(c=>c.t===t)); if(!ts.length)return null;
+  let x=Math.random()*ts.reduce((s,t)=>s+CTIER[t].w,0), t=ts[0]; for(const k of ts){ x-=CTIER[k].w; if(x<=0){ t=k; break; } }
+  const inT=L.filter(c=>c.t===t), fresh=inT.filter(c=>!own.has(c.k)); return pick(fresh.length&&Math.random()<.85?fresh:inT);
+}
+async function openPack(){
+  const A=adv(); if(!pkOn()||openPack.busy)return; if(!(A.items.cpack>0)){ toast('카드 팩이 없어요. 상점·체육관·오늘의 공부에서 얻어요'); return; }
+  openPack.busy=true; if($('#modal').hidden)navOverlay();
+  openModal(`<div class="result-title">🃏 카드 팩을 뜯는 중…</div><div class="packfx"><div class="pack">🃏</div></div><p class="small">두근두근… 어떤 카드가 나올까?</p>`); sfx('open',{vol:.7});
+  const t0=Date.now(); await cardLoad(); await sleep(Math.max(0,1100-(Date.now()-t0))); openPack.busy=false;
+  const ok=id=>PK[id]&&cardPool(id).length, mine=shuffle(HMON_ORDER.filter(id=>caught(id)&&ok(id))), seen=shuffle(HMON_ORDER.filter(id=>!caught(id)&&ok(id)));
+  if(!CARDS||!(mine.length+seen.length)){ openModal(`<div class="result-title">앗!</div><p class="story">카드 목록을 불러오지 못했어요. 인터넷을 확인하고 다시 해 봐요.<br><span class="small">팩은 그대로 있어요</span></p><div class="row"><button class="btn" data-close="1">닫기</button></div>`); return; }
+  const party=shuffle(partyList().filter(ok)), ids=[]; const add=id=>{ if(id&&!ids.includes(id)&&ids.length<3)ids.push(id); };
+  if(Math.random()<.6)add(party[0]); mine.forEach(add); seen.forEach(add);
+  const got=ids.map(id=>({id,c:cardRoll(cardPool(id),id)})).filter(x=>x.c); A.items.cpack--;
+  got.forEach(g=>{ const own=cardsOf(g.id); if(own.some(c=>c.k===g.c.k)){ g.dup=true; addStars(2); } else { own.push(g.c); g.fresh=true; } });
+  S.packs=(S.packs||0)+1; save(); const best=got.reduce((m,g)=>Math.max(m,g.c.t),0);
+  openModal(`<div class="result-title">${best>=4?'🌟 VMAX 카드다!!':best>=3?'✨ 반짝이는 카드!':'🃏 카드를 뽑았어요!'}</div><div class="cardrow packrow">${got.map((g,i)=>`<div class="pflip" style="animation-delay:${i*.35}s">${cardHtml(g.id,g.c,{dup:g.dup,fresh:g.fresh})}</div>`).join('')}</div>
+    <p class="small">카드를 누르면 크게 보고 장착할 수 있어요</p><div class="row">${A.items.cpack>0?`<button class="btn seal" data-pack="1">한 팩 더! (${A.items.cpack}개)</button>`:''}<button class="btn" data-album="1">🃏 앨범</button><button class="btn" data-close="1">닫기</button></div>`);
+  if(best>=3){ setTimeout(()=>{ sfx('shing',{vol:.9}); confetti(); say(best>=4?'브이맥스 카드다!':'반짝이는 카드다!'); },700); } else { sfx('coins',{vol:.6}); sparkle(); say('카드를 뽑았다!'); }
 }
 
 /* ================= 자유 사냥: 지도 순서와 상관없이 아무 때나 한자몬을 만나요 ================= */
@@ -3037,6 +3308,7 @@ function huntGrounds(){
   const wild=HMON_ORDER.filter(id=>HMON[id].wild), open=advProgress()>=1||(advLv().best||0)>=1;
   if(wild.length)g.push({k:'wild',name:'깊은 숲',bg:['#9ED3A0','#2F6B3F'],open,mons:wild,w:1,wild:true,hint:open?'':`${WORLDS[0].boss[1]}${josa(WORLDS[0].boss[1])} 이기면 열려요`});
   g.forEach(x=>HMON_ORDER.forEach(id=>{ if(HMON[id].zone===x.k&&!x.mons.includes(id))x.mons.push(id); }));
+  regionGrounds(g);
   { const ps=poolSet(); g.forEach(x=>{ const f=x.mons.filter(id=>ps.has(HMON[id].c)); if(f.length)x.mons=f; }); }
   return g; }
 function masteryInfo(){ const R=srs(), cs=CH.filter(o=>o.lv===S.level); return {n:cs.filter(o=>R[o.c]&&R[o.c].box>=4).length,total:cs.length}; }
@@ -3069,7 +3341,7 @@ function huntDeck(){
 function winHunt(){
   if(B.trainer){ cancelAnimationFrame(rafId); return winTrainerStage(); }
   const A=adv(), D=diff(), id=monOf(B.m);
-  const loot=[rollItem()]; if(D.need>1&&Math.random()<.5)loot.push(rollItem()); if(B.raid){ loot.push('dcandy'); if(Math.random()<.4)loot.push('dcandy'); addHeroXp(15); } loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
+  const loot=[rollItem()]; if(D.need>1&&Math.random()<.5)loot.push(rollItem()); if(B.raid){ loot.push('dcandy'); if(Math.random()<.5)loot.push('cpack'); if(Math.random()<.4)loot.push('dcandy'); addHeroXp(15); } loot.forEach(x=>A.items[x]=(A.items[x]||0)+1);
   const il=ILVL[ADV.id]||ILVL['8'], drops=[];
   if(Math.random()<(D.need>1?.6:.4)){ const it=rollItem2(il[Math.min(il.length-1,B.w)],D.need>1?.15:0); if(addToBag(it))drops.push(it); }
   const stars={easy:2,normal:3,hard:5}[S.diff]||3; addStars(stars); bump('hunt'); partyList().forEach(id=>addXp(id,3)); if(B.lead&&!inParty(B.lead))addXp(B.lead,3); addHeroXp(5); qstat().hunt++; S.hunts=(S.hunts||0)+1; save();
@@ -3827,7 +4099,7 @@ function renderDaily(){
   }
   // 끝
   const R=srs(), tomorrow=addDays(today(),1), dueT=examPool().filter(c=>R[c]&&R[c].due<=tomorrow).length;
-  if(!P.done){ P.done=true; addStars(5); bump('daily'); addHeroXp(15); if(pkOn()){ adv().items.dcandy=(adv().items.dcandy||0)+1; setTimeout(()=>{ toast('🍬 오늘 공부 선물: 다이맥스 사탕 1개!'); sparkle(); },2500); } save(); sWin(); confetti(); say(P.fresh.length+P.review.length+(P.words||[]).length?'오늘 공부 끝! 정말 잘했어!':'오늘은 복습할 한자가 없어요!'); }
+  if(!P.done){ P.done=true; addStars(5); bump('daily'); addHeroXp(15); if(pkOn()){ adv().items.dcandy=(adv().items.dcandy||0)+1; adv().items.cpack=(adv().items.cpack||0)+1; setTimeout(()=>{ toast('오늘 공부 선물: 🍬 다이맥스 사탕 + 🃏 카드 팩!'); sparkle(); },2500); } save(); sWin(); confetti(); say(P.fresh.length+P.review.length+(P.words||[]).length?'오늘 공부 끝! 정말 잘했어!':'오늘은 복습할 한자가 없어요!'); }
   el.innerHTML=`<div class="panel" style="text-align:center"><div class="result-big">🎉</div><div class="result-title">오늘 공부 끝!</div>
     <p class="story">새 한자 ${P.fresh.length}개 · 복습 ${P.review.length}개 · 낱말 ${(P.words||[]).length}개${DY.total?` · 한 번에 맞힘 ${DY.ok}개`:''}<br>내일 복습할 한자: ${dueT}개 · 시험까지 ${ddayText()}</p>
     <div class="row"><button class="btn grape" data-go="adv">⚔️ 모험하러 가기</button><button class="btn" data-go="home">처음으로</button></div></div>`;
@@ -3863,6 +4135,7 @@ function mergeState(a,b){
   const nw=(a.upd||0)>=(b.upd||0)?a:b, od=nw===a?b:a, m=JSON.parse(JSON.stringify(nw));
   m.stars=Math.max(a.stars||0,b.stars||0); m.earned=Math.max(a.earned||0,b.earned||0,m.stars); m.hunts=Math.max(a.hunts||0,b.hunts||0); m.master=Object.assign({},od.master,nw.master); m.party=uniq([...(nw.party||[]),...(od.party||[])]).slice(0,3); m.world=nw.world||od.world; m.badges=Object.assign({},od.badges,nw.badges); m.beaten=Object.assign({},od.beaten,nw.beaten); m.trWins=Math.max(a.trWins||0,b.trWins||0); m.mon={}; [od.mon,nw.mon].forEach(x=>Object.entries(x||{}).forEach(([k,v])=>{ const c=m.mon[k]||{xp:0}; m.mon[k]={xp:Math.max(c.xp||0,v.xp||0),nick:v.nick||c.nick}; }));
   m.seen=Object.assign({},od.seen,nw.seen);
+  m.cards={}; [od.cards,nw.cards].forEach(x=>Object.entries(x||{}).forEach(([k,v])=>{ const L=m.cards[k]||(m.cards[k]=[]); (v||[]).forEach(c=>{ if(!L.some(y=>y.k===c.k))L.push(c); }); })); m.galar=!!(a.galar||b.galar); m.packs=Math.max(a.packs||0,b.packs||0);
   m.written={}; [od.written,nw.written].forEach(x=>Object.entries(x||{}).forEach(([k,v])=>m.written[k]=Math.max(m.written[k]||0,v)));
   m.stat={}; [od.stat,nw.stat].forEach(x=>Object.entries(x||{}).forEach(([k,v])=>{ const s=m.stat[k]||{r:0,w:0}; m.stat[k]={r:Math.max(s.r,v.r),w:Math.max(s.w,v.w)}; }));
   if(od.srs||nw.srs){ m.srs={}; [od.srs,nw.srs].forEach(x=>Object.entries(x||{}).forEach(([k,v])=>{ const s=m.srs[k]; if(!s||v.box>s.box||(v.box===s.box&&v.due>s.due))m.srs[k]=v; })); }
@@ -3994,6 +4267,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.gx!==undefined){ answerGX(t); return; }
   if(t.dataset.nq!==undefined){ answerNpcQuiz(t); return; }
   if(t.id==='wCard'){ trainerCard(); return; }
+  if(t.id==='wFly'){ travelMenu(); return; }
+  if(t.dataset.travel){ regionGo(t.dataset.travel); return; }
+  if(t.dataset.legend){ const id=t.dataset.legend; S.huntG=REG.WREG[0].k; save(); closeModal(true); navCloseOverlay(); setTimeout(()=>go('battle',{hunt:true,world:true,mon:id,raid:true}),150); return; }
+  if(t.dataset.pack){ openPack(); return; }
+  if(t.dataset.album){ cardAlbum(); return; }
+  if(t.dataset.cardeq){ const [id,k]=t.dataset.cardeq.split('|'); cardEquip(id,k); return; }
+  if(t.dataset.monback){ openMon(t.dataset.monback,true); return; }
+  { const tc=t.closest&&t.closest('[data-card]'); if(tc){ const [id,k]=tc.dataset.card.split('|'); cardView(id,k); return; } }
   if(t.id==='wQuest'){ questLog(); return; }
   if(t.dataset.qaccept){ acceptQuest(t.dataset.qaccept); return; }
   if(t.id==='pkOn'){ t.disabled=true; pkEnable(t); return; }
